@@ -43,23 +43,18 @@ export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-slate-100">
-      {/* Sidebar */}
+    <div className="min-h-screen flex bg-white text-[#111111]">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-950 text-slate-300 flex flex-col transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#111111] text-white flex flex-col transition-transform lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800">
-          <Link to="/admin/dashboard" className="flex items-center gap-2 text-white font-display font-bold">
-            <Box className="w-5 h-5 text-amber-400" />
+        <div className="h-14 px-5 flex items-center justify-between border-b border-[#39393b]">
+          <Link to="/admin/dashboard" className="flex items-center gap-2 text-white font-bold">
+            <Box className="w-5 h-5" />
             <span>Mech3D Admin</span>
           </Link>
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(false)}
-            className="lg:hidden text-slate-400 hover:text-white"
-          >
+          <button type="button" onClick={() => setSidebarOpen(false)} className="lg:hidden text-[#9e9ea0]">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -73,10 +68,10 @@ export default function AdminLayout() {
                 to={item.to}
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  `flex items-center gap-3 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-amber-500 text-slate-950 font-semibold'
-                      : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                      ? 'bg-white text-[#111111]'
+                      : 'text-[#cacacb] hover:bg-[#39393b] hover:text-white'
                   }`
                 }
               >
@@ -87,52 +82,41 @@ export default function AdminLayout() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-800 space-y-2">
-          <div className="text-xs text-slate-400 truncate">{admin?.email}</div>
+        <div className="p-4 border-t border-[#39393b] space-y-2">
+          <div className="text-xs text-[#9e9ea0] truncate">{admin?.email}</div>
           <div className="flex items-center justify-between gap-2">
-            <Link to="/" className="text-xs text-amber-400 hover:underline">
-              Public Site
-            </Link>
-            <button
-              type="button"
-              onClick={logoutAdmin}
-              className="inline-flex items-center gap-1 text-xs text-rose-400 hover:text-rose-300"
-            >
+            <Link to="/" className="text-xs text-white underline">Public Site</Link>
+            <button type="button" onClick={logoutAdmin} className="inline-flex items-center gap-1 text-xs text-[#cacacb] hover:text-white">
               <LogOut className="w-3.5 h-3.5" /> Logout
             </button>
           </div>
         </div>
       </aside>
 
-      {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
-          >
+        <header className="h-14 bg-white hairline-inset-bottom px-4 sm:px-6 flex items-center justify-between">
+          <button type="button" onClick={() => setSidebarOpen(true)} className="lg:hidden btn-nike-icon">
             <Menu className="w-5 h-5" />
           </button>
-          <span className="text-sm font-medium text-slate-500">Administration Control Panel</span>
-          <span className="text-xs font-mono bg-slate-100 px-2.5 py-1 rounded text-slate-700">
+          <span className="text-sm font-medium text-[#707072]">Administration Control Panel</span>
+          <span className="text-xs font-medium bg-[#f5f5f5] px-3 py-1 rounded-full text-[#111111]">
             {admin?.fullName}
           </span>
         </header>
 
         {admin?.mustChangePassword && (
-          <div className="bg-amber-50 border-b border-amber-200 px-6 py-3 flex items-center justify-between gap-4 text-sm text-amber-900">
+          <div className="bg-[#f5f5f5] border-b border-[#cacacb] px-6 py-3 flex items-center justify-between gap-4 text-sm text-[#111111]">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+              <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>Initial bootstrap password is active. Please change your administrator password now.</span>
             </div>
-            <Link to="/admin/settings" className="font-semibold underline shrink-0">
+            <Link to="/admin/settings" className="font-medium underline shrink-0">
               Change Password
             </Link>
           </div>
         )}
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-white">
           <Outlet />
         </main>
       </div>

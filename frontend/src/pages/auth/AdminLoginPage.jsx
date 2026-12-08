@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield } from 'lucide-react';
+import { Box } from 'lucide-react';
 import api, { getApiErrorMessage } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 
@@ -28,53 +28,43 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
-        <div className="flex items-center gap-2.5 text-slate-900 mb-2">
-          <div className="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center">
-            <Shield className="w-5 h-5" />
-          </div>
+    <div className="min-h-screen bg-[#111111] flex items-center justify-center p-4">
+      <div className="max-w-md w-full bg-white p-8 space-y-6">
+        <div className="flex items-center gap-3 text-[#111111]">
+          <Box className="w-7 h-7" />
           <div>
-            <h1 className="text-xl font-display font-bold">Administrator Login</h1>
-            <p className="text-xs text-slate-500">Mech3D World Management Portal</p>
+            <h1 className="text-xl font-medium">Administrator Sign In</h1>
+            <p className="text-xs text-[#707072]">Mech3D World Management Portal</p>
           </div>
         </div>
 
-        {error && <div className="mt-4 p-3 rounded-lg bg-rose-50 text-rose-800 text-xs">{error}</div>}
+        {error && <div className="text-sm font-medium text-[#d30005]">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Admin Email</label>
-            <input
-              type="email"
-              required
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Password</label>
-            <input
-              type="password"
-              required
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-50"
-          >
-            {loading ? 'Authenticating...' : 'Sign In to Admin Panel'}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="email"
+            required
+            placeholder="Admin Email"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none"
+          />
+          <input
+            type="password"
+            required
+            placeholder="Password"
+            value={form.password}
+            onChange={(e) => setForm({ ...form, password: e.target.value })}
+            className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none"
+          />
+          <button type="submit" disabled={loading} className="btn-nike-primary w-full">
+            {loading ? 'Authenticating...' : 'Sign In'}
           </button>
         </form>
 
-        <div className="mt-5 text-center">
-          <Link to="/" className="text-xs text-slate-500 hover:text-slate-800">
-            ← Return to public website
+        <div className="text-center">
+          <Link to="/" className="text-xs font-medium underline text-[#707072]">
+            Return to Storefront
           </Link>
         </div>
       </div>

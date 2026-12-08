@@ -29,52 +29,50 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-14">
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-        <h1 className="text-2xl font-display font-bold text-slate-900">Customer Login</h1>
-        <p className="text-sm text-slate-500 mt-1">Access your enquiry cart, wishlist, and order progress.</p>
+    <div className="max-w-md mx-auto px-4 py-16">
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-[32px] font-medium text-[#111111]">Sign In</h1>
+          <p className="text-sm text-[#707072] mt-1">Access your enquiry bag, wishlist, and order progress.</p>
+        </div>
 
-        {error && <div className="mt-4 p-3 rounded-lg bg-rose-50 text-rose-800 text-xs">{error}</div>}
+        {error && <div className="text-sm font-medium text-[#d30005]">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Email Address</label>
+            <label className="block text-xs font-medium text-[#111111] mb-1.5">Email Address</label>
             <input
               type="email"
               required
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Password</label>
+            <label className="block text-xs font-medium text-[#111111] mb-1.5">Password</label>
             <input
               type="password"
               required
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none"
             />
           </div>
           <div className="flex justify-end">
-            <Link to="/forgot-password" className="text-xs text-amber-600 hover:underline">
+            <Link to="/forgot-password" className="text-xs font-medium underline text-[#707072]">
               Forgot password?
             </Link>
           </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-50"
-          >
+          <button type="submit" disabled={loading} className="btn-nike-primary w-full">
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-slate-500">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-amber-600 font-semibold hover:underline">
-            Register here
+        <p className="text-center text-sm text-[#707072]">
+          Not a member?{' '}
+          <Link to="/register" className="underline font-medium text-[#111111]">
+            Join Us
           </Link>
         </p>
       </div>

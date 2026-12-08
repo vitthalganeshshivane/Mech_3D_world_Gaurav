@@ -17,10 +17,10 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contact on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-lg transition-transform hover:scale-105"
+      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 bg-[#111111] text-white px-5 py-3 rounded-full text-sm font-medium transition-transform active:scale-95 active:opacity-75"
     >
-      <MessageCircle className="w-5 h-5" />
-      <span className="hidden sm:inline text-sm font-medium">WhatsApp</span>
+      <MessageCircle className="w-4 h-4" />
+      <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );
 }

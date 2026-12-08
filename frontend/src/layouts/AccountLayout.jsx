@@ -16,9 +16,9 @@ import Footer from '../components/layout/Footer';
 const LINKS = [
   { to: '/account', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/account/profile', label: 'Profile & Password', icon: User },
-  { to: '/account/cart', label: 'Enquiry Cart', icon: ShoppingBag },
+  { to: '/account/cart', label: 'Enquiry Bag', icon: ShoppingBag },
   { to: '/account/enquiries', label: 'My Enquiries', icon: FileText },
-  { to: '/account/wishlist', label: 'Wishlist', icon: Heart },
+  { to: '/account/wishlist', label: 'Favourites', icon: Heart },
   { to: '/account/collections', label: 'Collections', icon: FolderHeart },
   { to: '/account/addresses', label: 'Addresses', icon: MapPin },
   { to: '/account/notifications', label: 'Notifications', icon: Bell },
@@ -27,11 +27,11 @@ const LINKS = [
 
 export default function AccountLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
-      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <aside className="lg:col-span-3">
-          <nav className="bg-white border border-slate-200 rounded-xl p-2 space-y-1 sticky top-24">
+          <nav className="space-y-1 border-b lg:border-b-0 pb-4 lg:pb-0 border-[#cacacb] sticky top-28">
             {LINKS.map((item) => {
               const Icon = item.icon;
               return (
@@ -40,10 +40,10 @@ export default function AccountLayout() {
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    `flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-slate-900 text-white'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-[#111111] text-white'
+                        : 'text-[#111111] hover:bg-[#f5f5f5]'
                     }`
                   }
                 >

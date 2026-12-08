@@ -37,79 +37,31 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-12">
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-        <h1 className="text-2xl font-display font-bold text-slate-900">Create Customer Account</h1>
-        <p className="text-sm text-slate-500 mt-1">Immediate registration — no OTP verification required.</p>
+    <div className="max-w-md mx-auto px-4 py-14">
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-[32px] font-medium text-[#111111]">Become a Member</h1>
+          <p className="text-sm text-[#707072] mt-1">Immediate registration — no OTP verification required.</p>
+        </div>
 
-        {error && <div className="mt-4 p-3 rounded-lg bg-rose-50 text-rose-800 text-xs">{error}</div>}
+        {error && <div className="text-sm font-medium text-[#d30005]">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Full Name *</label>
-            <input
-              required
-              minLength={2}
-              value={form.fullName}
-              onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Email Address *</label>
-            <input
-              type="email"
-              required
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Mobile Number *</label>
-            <input
-              required
-              value={form.mobile}
-              onChange={(e) => setForm({ ...form, mobile: e.target.value })}
-              placeholder="e.g. 9876543210"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Password (min 8 chars) *</label>
-            <input
-              type="password"
-              required
-              minLength={8}
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Confirm Password *</label>
-            <input
-              type="password"
-              required
-              minLength={8}
-              value={form.confirmPassword}
-              onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-amber-500 text-slate-950 text-sm font-semibold hover:bg-amber-400 disabled:opacity-50"
-          >
-            {loading ? 'Creating Account...' : 'Register'}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input required minLength={2} placeholder="Full Name *" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none" />
+          <input type="email" required placeholder="Email Address *" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none" />
+          <input required placeholder="Mobile Number *" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none" />
+          <input type="password" required minLength={8} placeholder="Password (min 8 chars) *" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none" />
+          <input type="password" required minLength={8} placeholder="Confirm Password *" value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} className="w-full bg-[#f5f5f5] rounded-full px-4 py-3 text-sm outline-none" />
+
+          <button type="submit" disabled={loading} className="btn-nike-primary w-full">
+            {loading ? 'Creating Account...' : 'Join Us'}
           </button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-slate-500">
-          Already have an account?{' '}
-          <Link to="/login" className="text-amber-600 font-semibold hover:underline">
-            Sign in
+        <p className="text-center text-sm text-[#707072]">
+          Already a member?{' '}
+          <Link to="/login" className="underline font-medium text-[#111111]">
+            Sign In
           </Link>
         </p>
       </div>

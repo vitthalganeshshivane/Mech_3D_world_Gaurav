@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Layers, ShieldCheck, MessageSquare, Box, Star, Sliders } from 'lucide-react';
+import { Box, Star, MessageSquare } from 'lucide-react';
 import api from '../../services/api';
 import { useSettings } from '../../context/SettingsContext';
 import ProductCard from '../../components/products/ProductCard';
@@ -16,7 +16,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    document.title = `${settings?.businessName || 'Mech3D World'} — 3D Printing & Custom Manufacturing`;
+    document.title = `${settings?.businessName || 'Mech3D World'} — Precision 3D Printing`;
     let active = true;
     async function loadHome() {
       try {
@@ -32,7 +32,7 @@ export default function HomePage() {
         setCategories((catRes.data.data.categories || []).slice(0, 6));
         setReviews(revRes.data.data.reviews || []);
       } catch {
-        // Handled gracefully with empty states
+        // Handled with empty states
       } finally {
         if (active) setLoading(false);
       }
@@ -44,71 +44,39 @@ export default function HomePage() {
   }, [settings?.businessName]);
 
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="relative bg-slate-950 text-white overflow-hidden">
-        <div className="absolute inset-0 industrial-grid opacity-20" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono uppercase tracking-wider mb-5">
-              Precision Additive Manufacturing
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-tight">
-              {settings?.heroTitle || 'Industrial-Grade 3D Printed Parts & Custom Manufacturing'}
+    <div className="space-y-12 pb-12">
+      {/* Editorial Campaign Hero */}
+      <section className="max-w-[1440px] mx-auto px-0 sm:px-8 pt-0 sm:pt-4">
+        <div className="bg-[#111111] text-white min-h-[460px] sm:min-h-[540px] flex flex-col justify-end p-6 sm:p-12 relative overflow-hidden">
+          <div className="max-w-3xl space-y-5 relative z-10">
+            <h1 className="font-campaign-display text-[48px] sm:text-[64px] lg:text-[96px] text-white">
+              {settings?.heroTitle || 'ENGINEERED IN 3D. BUILT TO ORDER.'}
             </h1>
-            <p className="mt-5 text-lg text-slate-300 max-w-2xl leading-relaxed">
+            <p className="text-base font-normal text-[#cacacb] max-w-xl">
               {settings?.heroSubtitle ||
-                'Explore ready-to-print mechanical and custom 3D parts with transparent pricing, interactive 3D previews, and tailored enquiry-based quotations.'}
+                'Precision 3D printed parts and custom additive manufacturing with transparent pricing, interactive 3D previews, and tailored quotations.'}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                to="/products"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-amber-500 text-slate-950 font-semibold hover:bg-amber-400 transition-colors"
-              >
-                Browse Catalogue <ArrowRight className="w-4 h-4" />
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link to="/products" className="btn-nike-on-image">
+                Explore Catalogue
               </Link>
               <Link
                 to="/custom-printing"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-800 text-white font-semibold border border-slate-700 hover:bg-slate-700 transition-colors"
+                className="inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-medium border border-[#4b4b4d] text-white transition-transform active:scale-95 active:opacity-75"
               >
-                Request Custom Print
+                Custom Printing
               </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
-              <div className="text-xs font-mono uppercase tracking-wider text-amber-400">
-                How Mech3D World Works
-              </div>
-              <ol className="space-y-3 text-sm text-slate-300">
-                <li className="flex gap-3">
-                  <span className="w-6 h-6 rounded-full bg-slate-800 text-amber-400 font-mono text-xs flex items-center justify-center shrink-0">1</span>
-                  <span>Browse catalogue parts or submit a custom 3D printing requirement.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="w-6 h-6 rounded-full bg-slate-800 text-amber-400 font-mono text-xs flex items-center justify-center shrink-0">2</span>
-                  <span>Review transparent pricing, specifications, and payment terms.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="w-6 h-6 rounded-full bg-slate-800 text-amber-400 font-mono text-xs flex items-center justify-center shrink-0">3</span>
-                  <span>Receive a formal quotation, confirm terms, and track production & delivery.</span>
-                </li>
-              </ol>
             </div>
           </div>
         </div>
       </section>
 
       {/* Popular Categories */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8">
         <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-slate-900">Popular Categories</h2>
-            <p className="text-sm text-slate-500 mt-1">Browse parts organized by application and category.</p>
-          </div>
-          <Link to="/products" className="text-sm font-semibold text-amber-600 hover:text-amber-700">
-            View all →
+          <h2 className="text-[24px] sm:text-[32px] font-medium text-[#111111]">Shop by Category</h2>
+          <Link to="/products" className="text-base font-medium underline text-[#111111]">
+            View All
           </Link>
         </div>
 
@@ -120,21 +88,25 @@ export default function HomePage() {
             description="Categories created by the administrator will appear here."
           />
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-4">
             {categories.map((cat) => (
               <Link
                 key={cat._id}
                 to={`/categories/${cat.slug}`}
-                className="bg-white border border-slate-200 rounded-xl p-4 hover:border-amber-500 hover:shadow-sm transition-all flex flex-col items-center text-center"
+                className="relative aspect-[4/5] bg-[#f5f5f5] overflow-hidden block group"
               >
-                <div className="w-14 h-14 rounded-lg bg-slate-100 overflow-hidden flex items-center justify-center mb-3">
-                  {cat.image?.url ? (
-                    <img src={cat.image.url} alt={cat.name} className="w-full h-full object-cover" />
-                  ) : (
-                    <Box className="w-6 h-6 text-slate-400" />
-                  )}
+                {cat.image?.url ? (
+                  <img src={cat.image.url} alt={cat.name} className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-[#9e9ea0]">
+                    <Box className="w-10 h-10" />
+                  </div>
+                )}
+                <div className="absolute bottom-4 left-4">
+                  <span className="inline-flex items-center bg-white text-[#111111] rounded-full px-5 py-2 text-sm font-medium">
+                    {cat.name}
+                  </span>
                 </div>
-                <span className="text-sm font-semibold text-slate-900">{cat.name}</span>
               </Link>
             ))}
           </div>
@@ -142,44 +114,36 @@ export default function HomePage() {
       </section>
 
       {/* Featured Products */}
-      <section className="bg-white border-y border-slate-200 py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h2 className="text-2xl font-display font-bold text-slate-900">Featured Products</h2>
-              <p className="text-sm text-slate-500 mt-1">Selected 3D printed components highlighted by our team.</p>
-            </div>
-            <Link to="/products?featured=true" className="text-sm font-semibold text-amber-600 hover:text-amber-700">
-              See featured →
-            </Link>
-          </div>
-
-          {loading ? (
-            <LoadingSpinner />
-          ) : featured.length === 0 ? (
-            <EmptyState
-              title="No featured products yet"
-              description="Featured products configured in the admin panel will be showcased here."
-            />
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {featured.map((p) => (
-                <ProductCard key={p._id} product={p} />
-              ))}
-            </div>
-          )}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-[24px] sm:text-[32px] font-medium text-[#111111]">Featured</h2>
+          <Link to="/products?featured=true" className="text-base font-medium underline text-[#111111]">
+            See All
+          </Link>
         </div>
+
+        {loading ? (
+          <LoadingSpinner />
+        ) : featured.length === 0 ? (
+          <EmptyState
+            title="No featured products yet"
+            description="Featured products configured in the admin panel will be showcased here."
+          />
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-2">
+            {featured.map((p) => (
+              <ProductCard key={p._id} product={p} />
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* Recently Added Products */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      {/* Recently Added */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8">
         <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-slate-900">Recently Added</h2>
-            <p className="text-sm text-slate-500 mt-1">Latest additions to the Mech3D World catalogue.</p>
-          </div>
-          <Link to="/products?sort=newest" className="text-sm font-semibold text-amber-600 hover:text-amber-700">
-            Browse all →
+          <h2 className="text-[24px] sm:text-[32px] font-medium text-[#111111]">Just In</h2>
+          <Link to="/products?sort=newest" className="text-base font-medium underline text-[#111111]">
+            Browse All
           </Link>
         </div>
 
@@ -191,7 +155,7 @@ export default function HomePage() {
             description="Products published by the administrator will appear here automatically."
           />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-2">
             {recent.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}
@@ -199,41 +163,70 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Services & Why Choose Us */}
-      <section className="bg-slate-900 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-6">
-              <Layers className="w-7 h-7 text-amber-400 mb-3" />
-              <h3 className="text-lg font-bold">Tailored Material & Colour Options</h3>
-              <p className="text-sm text-slate-300 mt-2">
-                Select from administrator-curated filaments and finishes matched to your mechanical or visual needs.
+      {/* Member / Manufacturing Benefits (#111111 cards, 0px radius) */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <h2 className="text-[24px] sm:text-[32px] font-medium text-[#111111] mb-6">
+          How Mech3D World Works
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+          <div className="bg-[#111111] text-white p-8 flex flex-col justify-between min-h-[260px]">
+            <div>
+              <span className="text-xs font-medium text-[#9e9ea0]">01 / CATALOGUE &amp; SPECS</span>
+              <h3 className="text-[24px] font-medium leading-tight mt-2">
+                Select Parts &amp; Materials
+              </h3>
+              <p className="text-sm text-[#cacacb] mt-2">
+                Browse parts with transparent INR pricing, interactive STL previews, and verified material options.
               </p>
             </div>
-            <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-6">
-              <Sliders className="w-7 h-7 text-amber-400 mb-3" />
-              <h3 className="text-lg font-bold">Custom 3D Printing Enquiries</h3>
-              <p className="text-sm text-slate-300 mt-2">
-                Have a custom part or enclosure idea? Submit dimensions and specifications for a dedicated engineering review.
+            <div className="pt-6">
+              <Link to="/products" className="btn-nike-on-image text-sm px-5 py-2.5">
+                Explore
+              </Link>
+            </div>
+          </div>
+
+          <div className="bg-[#111111] text-white p-8 flex flex-col justify-between min-h-[260px]">
+            <div>
+              <span className="text-xs font-medium text-[#9e9ea0]">02 / CUSTOM ENQUIRIES</span>
+              <h3 className="text-[24px] font-medium leading-tight mt-2">
+                Tailored Quotations
+              </h3>
+              <p className="text-sm text-[#cacacb] mt-2">
+                Submit individual, bag, or custom 3D printing specifications for engineering review and formal quotation.
               </p>
             </div>
-            <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-6">
-              <ShieldCheck className="w-7 h-7 text-amber-400 mb-3" />
-              <h3 className="text-lg font-bold">Transparent Quotations & Tracking</h3>
-              <p className="text-sm text-slate-300 mt-2">
-                Every enquiry includes clear product payment terms, versioned quotations, and live production & delivery updates.
+            <div className="pt-6">
+              <Link to="/custom-printing" className="btn-nike-on-image text-sm px-5 py-2.5">
+                Request Custom
+              </Link>
+            </div>
+          </div>
+
+          <div className="bg-[#111111] text-white p-8 flex flex-col justify-between min-h-[260px]">
+            <div>
+              <span className="text-xs font-medium text-[#9e9ea0]">03 / PRODUCTION &amp; DELIVERY</span>
+              <h3 className="text-[24px] font-medium leading-tight mt-2">
+                Live Progress Tracking
+              </h3>
+              <p className="text-sm text-[#cacacb] mt-2">
+                Track agreed payment terms, print production stages, and dispatch updates directly in your dashboard.
               </p>
+            </div>
+            <div className="pt-6">
+              <Link to="/register" className="btn-nike-on-image text-sm px-5 py-2.5">
+                Join Us
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Approved Customer Reviews */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="mb-6">
-          <h2 className="text-2xl font-display font-bold text-slate-900">Customer Reviews</h2>
-          <p className="text-sm text-slate-500 mt-1">Verified feedback approved by our moderation team.</p>
-        </div>
+      {/* Approved Reviews */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <h2 className="text-[24px] sm:text-[32px] font-medium text-[#111111] mb-6">
+          Customer Reviews
+        </h2>
         {reviews.length === 0 ? (
           <EmptyState
             icon={MessageSquare}
@@ -241,20 +234,20 @@ export default function HomePage() {
             description="Customer reviews will appear here once submitted and approved."
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {reviews.map((rev) => (
-              <div key={rev._id} className="bg-white border border-slate-200 rounded-xl p-5">
-                <div className="flex items-center gap-1 text-amber-500 mb-2">
+              <div key={rev._id} className="bg-[#f5f5f5] p-6 space-y-3">
+                <div className="flex items-center gap-1 text-[#111111]">
                   {Array.from({ length: rev.rating }).map((_, idx) => (
-                    <Star key={idx} className="w-4 h-4 fill-current" />
+                    <Star key={idx} className="w-4 h-4 fill-[#111111]" />
                   ))}
                 </div>
-                <h4 className="font-semibold text-slate-900">{rev.title}</h4>
-                <p className="text-sm text-slate-600 mt-1 line-clamp-4">{rev.content}</p>
-                <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                <h4 className="text-base font-medium text-[#111111]">{rev.title}</h4>
+                <p className="text-sm text-[#39393b] line-clamp-4">{rev.content}</p>
+                <div className="pt-3 border-t border-[#cacacb] text-xs font-medium text-[#707072] flex justify-between">
                   <span>{rev.customer?.fullName || 'Customer'}</span>
                   {rev.product?.slug && (
-                    <Link to={`/products/${rev.product.slug}`} className="text-amber-600 hover:underline">
+                    <Link to={`/products/${rev.product.slug}`} className="underline text-[#111111]">
                       {rev.product.name}
                     </Link>
                   )}

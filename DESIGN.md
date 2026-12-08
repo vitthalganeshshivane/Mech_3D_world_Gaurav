@@ -1,537 +1,617 @@
 ---
 version: alpha
-name: iZoro-design-analysis
-description: A warm-ivory heritage editorial interface for the iZoro shadow-lamp storefront (izoro.in). The system anchors on a cream canvas carrying a faint repeating lotus-sprig pattern, framed by art-nouveau golden corner flourishes, with high-contrast serif display headlines in deep maroon-brown and rust-terracotta pill CTAs. Brand voltage comes from the ivory + maroon + rust pairing — deliberately Indian-heritage and craft-warm where D2C decor stores use pure white and black. Type voice runs a high-contrast editorial serif (Playfair-style) for h1/h2 in sentence case, and a clean neutral sans for body and commerce UI. The signature motif is the jharokha arch — product photography cropped into mughal-arch frames with golden corner brackets.
+name: Nike-design-analysis
+description: |
+  A photography-first commerce system built on extreme typographic contrast — towering uppercase Futura display lockups burned into editorial campaign imagery, sitting above a dense, neutral, near-monochrome retail chrome of pill-shaped black CTAs, gray search and tag pills, and tight 8px-grid product cards. The brand's voice is athletic, kinetic, and absolute: pure black, pure white, a single soft surface gray, and a deliberately small set of semantic accents (sale red, success green, restrained category tints) — every chromatic moment is reserved for editorial photography or pricing signal, never decorative chrome.
 
 colors:
-  primary: "#b03a24"
-  primary-active: "#8f2c1a"
-  primary-hover: "#c44a30"
-  primary-disabled: "#e0c5bd"
-  on-primary: "#fffaf2"
-  ink: "#4a2119"
-  body: "#6b5a4a"
-  body-strong: "#3d241c"
-  muted: "#8a7a68"
-  muted-soft: "#a89880"
-  hairline: "#e4d9c3"
-  hairline-soft: "#ece3d0"
-  canvas: "#faf5ea"
-  surface-soft: "#f3ecdb"
-  surface-card: "#fffdf7"
-  surface-cream-strong: "#eee4cd"
-  surface-dark: "#2b1a14"
-  surface-dark-elevated: "#3d271e"
-  surface-dark-soft: "#332018"
-  on-dark: "#f7efdd"
-  on-dark-soft: "#b8a68e"
-  accent-gold: "#b08d3e"
-  accent-gold-soft: "#d9c08a"
-  accent-amber: "#e8a55a"
-  success: "#3f7d4e"
-  sale: "#b03a24"
-  warning: "#c98a12"
-  error: "#b3261e"
+  primary: "#111111"
+  on-primary: "#ffffff"
+  canvas: "#ffffff"
+  soft-cloud: "#f5f5f5"
+  ink: "#111111"
+  charcoal: "#39393b"
+  ash: "#4b4b4d"
+  mute: "#707072"
+  stone: "#9e9ea0"
+  hairline: "#cacacb"
+  hairline-soft: "#e5e5e5"
+  sale: "#d30005"
+  sale-deep: "#780700"
+  success: "#007d48"
+  success-bright: "#1eaa52"
+  info: "#1151ff"
+  info-deep: "#0034e3"
+  accent-pink: "#ed1aa0"
+  accent-pink-soft: "#ffb0dd"
+  accent-purple-soft: "#beaffd"
+  accent-purple-pale: "#d6d1ff"
+  accent-teal: "#0a7281"
+  accent-pink-deep: "#4c012d"
 
 typography:
-  display-xl:
-    fontFamily: "Playfair Display, Cormorant Garamond, serif"
-    fontSize: 68px
+  display-campaign:
+    fontFamily: Nike Futura ND
+    fontSize: 96px
     fontWeight: 500
-    lineHeight: 1.08
-    letterSpacing: -0.5px
-  display-lg:
-    fontFamily: "Playfair Display, Cormorant Garamond, serif"
-    fontSize: 44px
-    fontWeight: 500
-    lineHeight: 1.15
-    letterSpacing: -0.3px
-  display-md:
-    fontFamily: "Playfair Display, Cormorant Garamond, serif"
+    lineHeight: 0.9
+    letterSpacing: 0
+    textTransform: uppercase
+  heading-xl:
+    fontFamily: Helvetica Now Display Medium
     fontSize: 32px
     fontWeight: 500
     lineHeight: 1.2
-    letterSpacing: -0.2px
-  display-sm:
-    fontFamily: "Playfair Display, Cormorant Garamond, serif"
+    letterSpacing: 0
+  heading-lg:
+    fontFamily: Helvetica Now Display Medium
     fontSize: 24px
     fontWeight: 500
-    lineHeight: 1.25
+    lineHeight: 1.2
     letterSpacing: 0
-  wordmark:
-    fontFamily: "Playfair Display, serif"
-    fontSize: 22px
-    fontWeight: 600
-    fontStyle: italic
-    lineHeight: 1
-    letterSpacing: 0
-  title-lg:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
-    fontSize: 22px
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: 0
-  title-md:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
-    fontSize: 18px
-    fontWeight: 600
-    lineHeight: 1.4
-    letterSpacing: 0
-  title-sm:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
+  heading-md:
+    fontFamily: Helvetica Now Display Medium
     fontSize: 16px
-    fontWeight: 600
-    lineHeight: 1.4
+    fontWeight: 500
+    lineHeight: 1.75
     letterSpacing: 0
   body-md:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
+    fontFamily: Helvetica Now Text
     fontSize: 16px
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.5
     letterSpacing: 0
-  body-sm:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: 0
-  caption:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
-    fontSize: 13px
+  body-strong:
+    fontFamily: Helvetica Now Text Medium
+    fontSize: 16px
     fontWeight: 500
-    lineHeight: 1.4
+    lineHeight: 1.5
     letterSpacing: 0
-  caption-uppercase:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
+  button-lg:
+    fontFamily: Helvetica Now Display Medium
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0
+  button-md:
+    fontFamily: Helvetica Now Text Medium
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: 0
+  button-sm:
+    fontFamily: Helvetica Now Text Medium
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: 0
+  link-md:
+    fontFamily: Helvetica Now Text
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 1.75
+    letterSpacing: 0
+    textDecoration: underline
+  caption-md:
+    fontFamily: Helvetica Now Text Medium
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: 0
+  caption-sm:
+    fontFamily: Helvetica Now Text Medium
     fontSize: 12px
-    fontWeight: 600
-    lineHeight: 1.4
-    letterSpacing: 2px
-  price:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
-    fontSize: 16px
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: 0
-  price-compare:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.3
-    letterSpacing: 0
-  button:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
-    fontSize: 15px
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: 0.2px
-  nav-link:
-    fontFamily: "Inter, Helvetica Neue, sans-serif"
-    fontSize: 14px
     fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: 0.3px
+    lineHeight: 1.5
+    letterSpacing: 0
+  utility-xs:
+    fontFamily: Helvetica Neue
+    fontSize: 9px
+    fontWeight: 500
+    lineHeight: 1.75
+    letterSpacing: 0
 
 rounded:
-  xs: 4px
-  sm: 6px
-  md: 8px
-  lg: 12px
-  xl: 16px
-  xxl: 24px
-  pill: 9999px
-  arch: "9999px 9999px 12px 12px"
+  none: 0px
+  sm: 18px
+  md: 24px
+  lg: 30px
   full: 9999px
 
 spacing:
-  xxs: 4px
-  xs: 8px
-  sm: 12px
-  md: 16px
-  lg: 24px
-  xl: 32px
-  xxl: 48px
-  section: 80px
+  xxs: 2px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 18px
+  xl: 24px
+  xxl: 30px
+  section: 48px
 
 components:
-  top-nav:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.nav-link}"
-    height: 72px
-    borderBottom: "1px {colors.hairline} solid"
   button-primary:
-    backgroundColor: "{colors.primary}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.button}"
-    rounded: "{rounded.pill}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
     padding: 16px 32px
-    height: 52px
+    height: 48px
   button-primary-active:
-    backgroundColor: "{colors.primary-active}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.pill}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
   button-secondary:
-    backgroundColor: transparent
-    textColor: "{colors.body-strong}"
-    typography: "{typography.button}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "{colors.soft-cloud}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
     padding: 16px 32px
-    border: "1.5px {colors.primary} solid"
-  hero-section:
+    height: 48px
+  button-outline-on-image:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-    pattern: "repeating lotus-sprig + dot motif, ~8% opacity, {colors.accent-gold-soft}"
-    cornerOrnament: "art-nouveau botanical flourish, {colors.accent-gold}, 4 corners"
-    padding: 96px 24px 80px
-  hero-heading:
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 12px 24px
+  button-icon-circular:
+    backgroundColor: "{colors.soft-cloud}"
     textColor: "{colors.ink}"
-    typography: "{typography.display-xl}"
-    align: center
-  hero-sub:
-    textColor: "{colors.body}"
+    rounded: "{rounded.full}"
+    size: 40px
+  search-pill:
+    backgroundColor: "{colors.soft-cloud}"
+    textColor: "{colors.ink}"
     typography: "{typography.body-md}"
-    maxWidth: 520px
-    align: center
-  hero-arch-image:
-    shape: "{rounded.arch}"
-    frame: "1.5px {colors.accent-gold-soft} border + inner golden corner brackets"
-    size: 300px
-  section-heading:
-    textColor: "{colors.ink}"
-    typography: "{typography.display-lg}"
-    align: center
-  section-band-soft:
-    backgroundColor: "{colors.surface-soft}"
-  product-card:
-    backgroundColor: "{colors.surface-card}"
-    textColor: "{colors.body-strong}"
-    rounded: "{rounded.lg}"
-    padding: 16px
-  product-card-image:
     rounded: "{rounded.md}"
-    aspectRatio: "1:1"
-  product-card-title:
-    typography: "{typography.title-sm}"
-    textColor: "{colors.body-strong}"
-    lines: 2
-  price-sale:
-    typography: "{typography.price}"
-    textColor: "{colors.body-strong}"
-  price-compare:
-    typography: "{typography.price-compare}"
-    textColor: "{colors.muted}"
-    decoration: line-through
-  sale-badge:
-    backgroundColor: "{colors.sale}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.pill}"
-    padding: 4px 10px
-  feature-band:
+    padding: 8px 16px
+    height: 40px
+  search-pill-focused:
     backgroundColor: "{colors.canvas}"
-    pattern: "{colors.accent-gold-soft} @ 8%"
-  feature-item:
-    icon: "line-icon, {colors.primary}, 28px"
-    title: "{typography.title-md}"
-    body: "{typography.body-sm} in {colors.body}"
-  collection-tile:
-    backgroundColor: "{colors.surface-card}"
-    rounded: "{rounded.xl}"
-    overlay: "bottom gradient {colors.surface-dark}cc → transparent"
-    title: "{typography.title-lg} in {colors.on-dark}"
-  craft-band:
-    backgroundColor: "{colors.surface-cream-strong}"
     textColor: "{colors.ink}"
-  cta-band:
-    backgroundColor: "{colors.surface-dark}"
-    textColor: "{colors.on-dark}"
-    rounded: "{rounded.xxl}"
-    padding: 64px
-  button-on-dark:
-    backgroundColor: "{colors.on-dark}"
-    textColor: "{colors.surface-dark}"
-    typography: "{typography.button}"
-    rounded: "{rounded.pill}"
-    padding: 16px 32px
+    rounded: "{rounded.md}"
+  filter-chip:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: 8px 16px
+  filter-chip-active:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+  badge-promo:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.caption-sm}"
+    rounded: "{rounded.full}"
+    padding: 4px 12px
+  badge-sale-text:
+    textColor: "{colors.sale}"
+    typography: "{typography.caption-md}"
+  product-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.none}"
+    padding: 0px
+  product-card-image:
+    backgroundColor: "{colors.soft-cloud}"
+    rounded: "{rounded.none}"
+  swatch-dot:
+    backgroundColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    size: 12px
+  swatch-dot-active:
+    backgroundColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    size: 12px
+  campaign-tile:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.display-campaign}"
+    rounded: "{rounded.none}"
+  category-icon-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.caption-md}"
+    rounded: "{rounded.none}"
+  member-benefit-card:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.heading-lg}"
+    rounded: "{rounded.none}"
+  faq-row:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.heading-md}"
+    rounded: "{rounded.none}"
+    padding: 24px 0px
+  pdp-disclosure-row:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.none}"
+    padding: 24px 0px
+  utility-bar:
+    backgroundColor: "{colors.soft-cloud}"
+    textColor: "{colors.ink}"
+    typography: "{typography.caption-sm}"
+    rounded: "{rounded.none}"
+    height: 36px
+  primary-nav:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.none}"
+    height: 56px
+  filter-sidebar:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.none}"
   footer:
-    backgroundColor: "{colors.surface-dark}"
-    textColor: "{colors.on-dark-soft}"
-    typography: "{typography.body-sm}"
-    padding: 64px 24px 32px
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.mute}"
+    typography: "{typography.caption-md}"
+    rounded: "{rounded.none}"
 ---
 
 ## Overview
 
-izoro.in is the warmest, most heritage-coded storefront in the Indian home-decor D2C category. The base atmosphere is an **ivory cream canvas** (`{colors.canvas}` — #faf5ea) carrying a faint **repeating lotus-sprig pattern** — staggered rows of outlined botanical sprigs and dots at ~8% opacity in soft gold (`{colors.accent-gold-soft}`). Framing the stage are **art-nouveau corner flourishes**: botanical leaf-and-vine ornaments in muted gold sitting at the four corners of the hero section, like an illustrated manuscript border.
+Nike's commerce system is built on a single, almost violently simple idea: photography speaks, the chrome doesn't. Every page reads as an athletic editorial — towering uppercase Futura display lockups (`{typography.display-campaign}`) burned into full-bleed campaign imagery, with everything else (nav, filters, buttons, cards, footer) reduced to neutral typography and pill geometry on `{colors.canvas}` and `{colors.soft-cloud}`. There is no decorative gradient, no soft shadow nostalgia, no accent color used for "tone" — the system saves all chromatic energy for product photography and the small handful of moments that actually need to signal (sale price `{colors.sale}`, success `{colors.success}`, swatch dots).
 
-Brand voltage comes from the **ivory + maroon + rust trinity** — headline ink is a deep maroon-brown (`{colors.ink}` — #4a2119, the color of dried mehndi and old temple wood), and the primary CTA is a rust-terracotta (`{colors.primary}` — #b03a24) pill. The palette deliberately refuses the black/white minimalism of generic D2C; every surface feels sun-warmed.
+The result is a layout that feels physical — campaign hero, product grid, sport tile, footer — stacked like a printed catalog rather than animated like a typical SaaS landing page. Density is high but never crowded, because the system relies on three relentless devices: square or near-square 1:1 product imagery on `{colors.soft-cloud}`, pill-shaped black CTAs (`{rounded.full}`) anchoring every actionable surface, and a tight 8px-base spacing scale that keeps cards and filters mathematically aligned across PLP, PDP, and editorial pages.
 
-The system has three surface modes:
-
-1. **Ivory canvas** (`{colors.canvas}`) — default floor, patterned
-2. **Soft cream band** (`{colors.surface-soft}` / `{colors.surface-cream-strong}`) — section alternation ("Lamps for every bhakt", craft band)
-3. **Deep umber dark** (`{colors.surface-dark}` — #2b1a14) — CTA bands and footer, a warm near-black that keeps the palette in the same family as the maroon ink
-
-The signature composition is the **jharokha arch**: hero and product photography cropped into mughal-arch shapes (`{rounded.arch}` — full-round top, squared bottom) and held inside golden corner brackets. The arch is the brand's shape-vocabulary — it appears on the hero's flanking lamp photos and echoes through collection tiles.
+Across `/men`, the trail-running listing, the Zegama PDP, `/membership`, and Jordan Golf, the same chrome appears in identical proportions — only the photography and copy change. That is the system's signature: maximum editorial expression in the imagery, maximum mechanical restraint everywhere else.
 
 **Key Characteristics:**
 
-- Ivory cream canvas (`{colors.canvas}` — #faf5ea) with a subtle repeating lotus-sprig pattern — the antithesis of flat white.
-- Maroon-brown serif headlines (`{colors.ink}` — #4a2119) in sentence case — Playfair-style high contrast, warm not black.
-- Rust-terracotta pill CTAs (`{colors.primary}` — #b03a24), solid and outline variants.
-- Golden art-nouveau corner flourishes framing the hero — decorative, symmetrical, manuscript-like.
-- Arch-cropped (`{rounded.arch}`) product photography with golden corner brackets.
-- Generous centered single-column hero; content max-width ~1200px.
-- Sale-commerce scaffolding: strikethrough compare-at pricing, "Save X%" pill badges in rust.
-- The wordmark "iZoro" — italic high-contrast serif in maroon, lowercase i, playful Zorro nod.
+- Editorial campaign hero with `{typography.display-campaign}` (Nike Futura ND, 96px, line-height 0.9, uppercase) burned directly into full-bleed photography
+- Pure black/white/single-gray UI palette: `{colors.ink}`, `{colors.canvas}`, and `{colors.soft-cloud}` carry ~95% of the chrome surface area
+- Pill geometry everywhere: every CTA, search field, filter chip, and badge uses `{rounded.full}` (30px) or `{rounded.md}` (24px) — there are no sharp-cornered buttons in the system
+- Product cards have zero radius, zero shadow, sit directly on `{colors.soft-cloud}` swatch backgrounds — the photograph is the card
+- Two-tone CTA hierarchy: `{component.button-primary}` (black on anything light) versus `{component.button-secondary}` (`{colors.soft-cloud}` on anything bright) — never both at once on the same surface
+- 8px spacing system with section rhythm at `{spacing.section}` (48px) creating consistent vertical breathing across PLP, PDP, and editorial pages
+- Sale signaling is the only place a non-neutral color appears in retail chrome: `{colors.sale}` price + strike-through original price, no badge background
 
 ## Colors
 
+> **Source pages:** `/men` (primary), `/w/mens-acg-trail-running-shoes-…`, `/t/acg-zegama-…`, `/membership`, `/w/jordan-golf-…`. The chrome palette is identical across all five — only photography varies.
+
 ### Brand & Accent
 
-- **Rust / Primary** (`{colors.primary}` — #b03a24): The signature CTA red — terracotta-rust like aged temple paint. Used on every primary button, sale badge, and inline accent. The warmest possible "buy" color: devotional without being festival-loud.
-- **Rust Active** (`{colors.primary-active}` — #8f2c1a): Pressed state — a deeper oxide.
-- **Rust Hover** (`{colors.primary-hover}` — #c44a30): Slight lift on pointer-over.
-- **Rust Disabled** (`{colors.primary-disabled}` — #e0c5bd): Desaturated blush for unavailable states.
-- **Accent Gold** (`{colors.accent-gold}` — #b08d3e): The ornamental metal — corner flourishes, arch brackets, sprig pattern strokes.
-- **Accent Gold Soft** (`{colors.accent-gold-soft}` — #d9c08a): The pattern and frame tone at low stakes.
-- **Accent Amber** (`{colors.accent-amber}` — #e8a55a): Lamp-glow warm highlights in imagery and badges.
+- **Nike Black** (`{colors.ink}` — `#111111`): The brand's only "color." It is the primary CTA, the swatch dot, the active filter chip, the campaign overlay, the headline color, and the body text. When Nike wants to assert anything, it goes black.
+- **Pure White** (`{colors.on-primary}`, `{colors.canvas}` — `#ffffff`): Equal partner to black. Carries every page background, the on-image CTA, and the inverse text on `{colors.ink}` surfaces.
 
 ### Surface
 
-- **Canvas** (`{colors.canvas}` — #faf5ea): The page floor — warm ivory with the lotus-sprig pattern.
-- **Surface Soft** (`{colors.surface-soft}` — #f3ecdb): One-step-deeper cream for alternating bands (product grid section).
-- **Surface Card** (`{colors.surface-card}` — #fffdf7): Product cards — barely lighter than canvas, keeping the paper feel.
-- **Surface Cream Strong** (`{colors.surface-cream-strong}` — #eee4cd): The craft/"Printed in-house" band.
-- **Surface Dark** (`{colors.surface-dark}` — #2b1a14): CTA band and footer — deep roasted umber, not black.
-- **Surface Dark Elevated** (`{colors.surface-dark-elevated}` — #3d271e): Cards inside dark bands.
-- **Hairline** (`{colors.hairline}` — #e4d9c3): 1px borders on nav, cards, inputs.
-- **Hairline Soft** (`{colors.hairline-soft}` — #ece3d0): Dividers inside sections.
+- **Soft Cloud** (`{colors.soft-cloud}` — `#f5f5f5`): The most-used non-white surface in the entire system. Product card image backgrounds, search pill, secondary CTA, utility bar, sport-category swatch tiles. It is the "color" of every product photograph's stage.
+- **Hairline** (`{colors.hairline}` — `#cacacb`): 1px dividers between filter rows, footer columns, and PDP disclosure rows.
+- **Hairline Soft** (`{colors.hairline-soft}` — `#e5e5e5`): Inset 1px shadow under sticky bars and tab strips, the only "shadow" the system uses.
 
 ### Text
 
-- **Ink** (`{colors.ink}` — #4a2119): All serif headlines and emphasized text. Maroon-brown — the single most distinctive tonal choice.
-- **Body Strong** (`{colors.body-strong}` — #3d241c): Product titles, prices.
-- **Body** (`{colors.body}` — #6b5a4a): Running text — warm taupe-brown.
-- **Muted** (`{colors.muted}` — #8a7a68): Compare-at prices, secondary lines.
-- **Muted Soft** (`{colors.muted-soft}` — #a89880): Captions, fine print.
-- **On Primary** (`{colors.on-primary}` — #fffaf2): Cream-white on rust buttons — never pure white.
-- **On Dark** (`{colors.on-dark}` — #f7efdd): Text on umber bands.
-- **On Dark Soft** (`{colors.on-dark-soft}` — #b8a68e): Footer links, secondary text on dark.
+- **Ink** (`{colors.ink}` — `#111111`): Primary text on light surfaces — headlines, product names, prices, nav.
+- **Charcoal** (`{colors.charcoal}` — `#39393b`): Slightly softer body where ink is too heavy.
+- **Ash** (`{colors.ash}` — `#4b4b4d`): Disabled secondary border on dark surfaces and very low-emphasis utility text.
+- **Mute** (`{colors.mute}` — `#707072`): Product category subtitles ("Men's Trail Running Shoes"), footer link text, secondary metadata.
+- **Stone** (`{colors.stone}` — `#9e9ea0`): Inverse secondary text on dark surfaces and lowest-emphasis utility text.
 
-### Semantic & Commerce
+### Semantic
 
-- **Sale** (`{colors.sale}` — #b03a24): The "Save 50%" badge — deliberately the same as primary so urgency and action share a color.
-- **Success** (`{colors.success}` — #3f7d4e): Checkout/in-stock greens, used minimally.
-- **Warning / Error**: Standard warm-warning tones, rare on this storefront.
+- **Sale** (`{colors.sale}` — `#d30005`): Discounted price color and "% off" copy — the only red in the entire retail chrome.
+- **Sale Deep** (`{colors.sale-deep}` — `#780700`): Sale price hover/pressed and dark-mode sale anchor.
+- **Success** (`{colors.success}` — `#007d48`): Confirmation messages, in-stock indicators, eligibility ticks.
+- **Success Bright** (`{colors.success-bright}` — `#1eaa52`): Inverse success on dark surfaces.
+- **Info** (`{colors.info}` — `#1151ff`): Informational link/badge accent in member-experience callouts.
+- **Info Deep** (`{colors.info-deep}` — `#0034e3`): Pressed state for info accent.
+
+### Category Accents (sport / collection chips)
+
+These appear sparingly — almost exclusively as small chip backgrounds, swatch dots, or category illustrations in editorial tiles. They are never used as text or primary CTA color.
+
+- **Accent Pink** (`{colors.accent-pink}` — `#ed1aa0`): SKIMS / women's collection moments.
+- **Accent Pink Soft** (`{colors.accent-pink-soft}` — `#ffb0dd`): Soft tinting on member-experience tiles.
+- **Accent Purple Soft** (`{colors.accent-purple-soft}` — `#beaffd`): Editorial swatch dot, soft category chip.
+- **Accent Purple Pale** (`{colors.accent-purple-pale}` — `#d6d1ff`): Lightest soft-tile fill.
+- **Accent Teal** (`{colors.accent-teal}` — `#0a7281`): Trail / outdoor / ACG editorial accent in lockups.
+- **Accent Pink Deep** (`{colors.accent-pink-deep}` — `#4c012d`): Deepest editorial overlay tint, used as wash on heritage / Jordan tiles.
 
 ## Typography
 
 ### Font Family
 
-The system runs **Playfair Display** (or Cormorant Garamond substitute) as the high-contrast editorial serif for headlines and the wordmark, and **Inter / Helvetica Neue** for body, navigation, prices, and all commerce chrome. Fallbacks: `Playfair Display, "Times New Roman", serif` and `Inter, -apple-system, "Segoe UI", sans-serif`.
+- **Nike Futura ND** (display campaign only) — proprietary geometric sans for the towering uppercase headlines burned into campaign hero photography. Falls back to Helvetica Now Text Medium → Helvetica → Arial.
+- **Helvetica Now Display Medium** (headings 16–32px) — modern Helvetica cut tuned for display sizes; carries every section title, PDP product name, and dialog headline.
+- **Helvetica Now Text Medium** (UI 12–16px) — buttons, captions, swatch labels, badge text. The system's UI workhorse.
+- **Helvetica Now Text** (body and links) — long-form body and underlined inline links.
+- **Neue Frutiger Arabic** — RTL pairing for Arabic locales at `{typography.heading-lg}` and caption sizes.
+- **Helvetica Neue 9px** — legal-fine-print utility row only (`{typography.utility-xs}`).
 
-The split is editorial-commerce:
-
-- Playfair serif (weight 500, sentence case) → h1, h2, wordmark, section heads
-- Inter sans (400–600) → everything functional: nav, body, prices, buttons, badges
+When substituting on systems without proprietary Nike fonts: pair **Inter** (Display 700 for body chrome, Display 500 for buttons) with **Bebas Neue** or **Anton** at 96px/0.9 line-height for the campaign headline tier. Tighten letter-spacing slightly (-0.5%) on the substitute to approximate Futura ND's optical weight.
 
 ### Hierarchy
 
-| Token                            | Size | Weight | Line Height | Letter Spacing | Use                                                                  |
-| -------------------------------- | ---- | ------ | ----------- | -------------- | -------------------------------------------------------------------- |
-| `{typography.display-xl}`        | 68px | 500    | 1.08        | -0.5px         | Homepage h1 "Light that casts a story." — Playfair, maroon, centered |
-| `{typography.display-lg}`        | 44px | 500    | 1.15        | -0.3px         | Section heads ("Lamps for every bhakt")                              |
-| `{typography.display-md}`        | 32px | 500    | 1.2         | -0.2px         | Band headlines ("Switch it on. Watch the wall come alive.")          |
-| `{typography.display-sm}`        | 24px | 500    | 1.25        | 0              | Sub-heads, collection names on tiles                                 |
-| `{typography.wordmark}`          | 22px | 600    | 1.0         | 0              | "iZoro" — italic Playfair in nav                                     |
-| `{typography.title-lg}`          | 22px | 600    | 1.3         | 0              | Craft band title                                                     |
-| `{typography.title-md}`          | 18px | 600    | 1.4         | 0              | Feature item titles                                                  |
-| `{typography.title-sm}`          | 16px | 600    | 1.4         | 0              | Product card titles                                                  |
-| `{typography.body-md}`           | 16px | 400    | 1.65        | 0              | Hero sub, running text                                               |
-| `{typography.body-sm}`           | 14px | 400    | 1.6         | 0              | Feature bodies, card meta                                            |
-| `{typography.caption}`           | 13px | 500    | 1.4         | 0              | Badges, captions                                                     |
-| `{typography.caption-uppercase}` | 12px | 600    | 1.4         | 2px            | Eyebrow labels, "SALE" tags                                          |
-| `{typography.price}`             | 16px | 600    | 1.3         | 0              | Sale price                                                           |
-| `{typography.price-compare}`     | 14px | 400    | 1.3         | 0              | Struck-through regular price                                         |
-| `{typography.button}`            | 15px | 600    | 1.0         | 0.2px          | CTA labels                                                           |
-| `{typography.nav-link}`          | 14px | 500    | 1.4         | 0.3px          | Menu items                                                           |
+| Token                           | Size | Weight | Line Height | Letter Spacing | Use                                                                                  |
+| ------------------------------- | ---- | ------ | ----------- | -------------- | ------------------------------------------------------------------------------------ |
+| `{typography.display-campaign}` | 96px | 500    | 0.9         | 0              | Editorial campaign headline burned into hero photography (uppercase)                 |
+| `{typography.heading-xl}`       | 32px | 500    | 1.2         | 0              | Section headers — "FEATURED FOOTWEAR", "LATEST IN CLOTHING", PDP product title block |
+| `{typography.heading-lg}`       | 24px | 500    | 1.2         | 0              | Subsection / member-benefit card title, large CTA label, PDP price                   |
+| `{typography.heading-md}`       | 16px | 500    | 1.75        | 0              | Card title, FAQ row label, filter group header                                       |
+| `{typography.body-md}`          | 16px | 400    | 1.5         | 0              | Body copy, search-pill placeholder, product description                              |
+| `{typography.body-strong}`      | 16px | 500    | 1.5         | 0              | Product card name, filter row label, primary nav link                                |
+| `{typography.button-lg}`        | 24px | 500    | 1.2         | 0              | Pressed-letter campaign CTA inside hero blocks                                       |
+| `{typography.button-md}`        | 16px | 500    | 1.5         | 0              | Standard pill CTAs across the system                                                 |
+| `{typography.button-sm}`        | 14px | 500    | 1.5         | 0              | Compact pill CTA, badge label, geo-selector button                                   |
+| `{typography.link-md}`          | 16px | 500    | 1.75        | 0              | Underlined inline link, "View Product Details"                                       |
+| `{typography.caption-md}`       | 14px | 500    | 1.5         | 0              | Product subtitle ("Men's Trail Running Shoes"), filter count, footer link            |
+| `{typography.caption-sm}`       | 12px | 500    | 1.5         | 0              | Filter chip label, badge text, color count                                           |
+| `{typography.utility-xs}`       | 9px  | 500    | 1.75        | 0              | Legal copyright / fine-print row at the very bottom                                  |
 
 ### Principles
 
-Headlines are **sentence case with slightly negative tracking** — the opposite of Monkhood's inscribed uppercase. Playfair's high contrast (thick-thin stroke swing) does the ceremonial work; casing stays conversational ("Light that casts a story."). Body at 1.65 line-height reads like a product storybook, not a spec sheet.
+The system runs on extreme typographic contrast: a single 96px uppercase display tier reserved for editorial campaign moments, and a quiet 12–16px Helvetica Now Text/Medium tier carrying everything else. There is almost no middle ground — the jump from `{typography.heading-xl}` (32px) directly to `{typography.body-strong}` (16px) is intentional and creates the "billboard above, catalog below" effect across every page. Letter-spacing is left at 0 (Futura ND and Helvetica Now are both cut for tight optical fit at scale).
 
 ### Note on Font Substitutes
 
-Playfair Display and Inter are both open-source (Google Fonts) — no licensing gap. Cormorant Garamond is a lighter, more delicate substitute if Playfair reads too heavy.
+The closest open-source path to Nike's display tier is **Bebas Neue** (free, geometric condensed) at 96px / 0.9 / uppercase / 500. For UI text, **Inter** is the safest substitute — match weights 400/500 and the system reads almost identically at button and caption sizes.
 
 ## Layout
 
 ### Spacing System
 
-- **Base unit:** 4px. Tokens: xxs 4 · xs 8 · sm 12 · md 16 · lg 24 · xl 32 · xxl 48 · section 80.
-- **Section rhythm:** 80px vertical — slightly tighter than SaaS-standard 96, keeping the storefront brisk.
-- **Nav height:** 72px with a 1px hairline bottom border.
-- **Hero:** 96px top padding; centered text column ~520px with arch images absolutely flanked left/right.
-- **Product grid:** 4-up at desktop, 2-up tablet, 1–2-up mobile.
+- **Base unit:** 8px
+- **Tokens (front matter):** `{spacing.xxs}` (2px) · `{spacing.xs}` (4px) · `{spacing.sm}` (8px) · `{spacing.md}` (12px) · `{spacing.lg}` (18px) · `{spacing.xl}` (24px) · `{spacing.xxl}` (30px) · `{spacing.section}` (48px+)
+- **Universal rhythm:** every page in the set uses `{spacing.section}` (48px) as the vertical gap between major content blocks (campaign hero → trending row → featured row → shop-by-sport → latest-in-clothing → footer). PLP card grids use `{spacing.sm}` (8px) gutters. PDP disclosure rows are stacked at `{spacing.xl}` (24px) vertical padding.
+- **Card internal padding:** product cards use 0px internal padding — image is full-bleed; metadata rows sit directly below with `{spacing.sm}` (8px) gap between name, subtitle, and price.
 
 ### Grid & Container
 
-- **Max content width:** ~1200px centered.
-- **Hero:** asymmetric 3-part composition — left arch image, center text column, right arch image. On mobile: text first, arches stack below (or hide one).
-- **Product cards:** uniform 1:1 image aspect, title (2-line clamp), price row.
-- **Collections ("Pick your world"):** large tiles, 2-up desktop, 1-up mobile, image with bottom-anchored title.
+- **Max width:** ~1440px content area with edge gutters that grow to ~80px at 1920px (the system lets very wide viewports breathe rather than stretch).
+- **Column patterns:** PLP listing uses 3-up at desktop, collapsing to 2-up at 1023px and 1-up at 599px. The men's home `/men` mixes a 2-up campaign hero row, a 3- or 4-up "Trending Now" row, a horizontal-scroll "Shop by Sport" rail, and a 4-up "Latest in Clothing" thumbnail grid.
+- **Filter sidebar:** ~220px fixed-width left rail on PLP at desktop, collapsing into a `Hide Filters` toggle button at narrow widths.
 
 ### Whitespace Philosophy
 
-The ivory canvas + pattern + generous padding create a **bazaar-museum** feeling: craft objects presented with museum spacing on market-platform economics. The pattern fills emptiness without noise; the corner flourishes replace the need for hero photography scale.
+Whitespace is a tool for separation, not for breath. Sections butt directly against each other vertically with `{spacing.section}` rhythm, and product photos tile edge-to-edge inside their grid — there is no padding wrapped around the product image itself. The "air" comes from the `{colors.soft-cloud}` background of the photograph, not from layout margin. Headlines do not have decorative whitespace above them; they sit immediately under the section divider line.
 
 ## Elevation & Depth
 
-| Level         | Treatment                        | Use                        |
-| ------------- | -------------------------------- | -------------------------- |
-| Flat ivory    | No shadow, pattern only          | Hero, bands                |
-| Hairline card | 1px `{colors.hairline}` border   | Product cards, inputs, nav |
-| Soft shadow   | `0 4px 16px rgba(43,26,20,0.08)` | Product card hover only    |
-| Dark band     | `{colors.surface-dark}` fill     | CTA band, footer           |
+| Level                 | Treatment                                           | Use                                                                         |
+| --------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- |
+| 0 — Flat              | No shadow, no border                                | Default for cards, buttons, sections — the dominant treatment               |
+| 1 — Hairline divider  | 1px solid `{colors.hairline}`                       | Filter row separators, footer column borders, PDP disclosure-row separators |
+| 2 — Inset bottom-line | `box-shadow: inset 0 -1px 0 {colors.hairline-soft}` | Sticky utility/sub-nav bar bottom edge, tab strip underline                 |
 
-Elevation philosophy: **border-first, shadow-rare**. Depth comes from cream-band alternation and the dark umber bands. Shadows appear only as hover lift on product cards.
+The system has no drop-shadow elevation in its retail chrome at all. Cards do not lift on the page. The only depth cue is the 1px inset hairline on sticky strips and the contrast between full-bleed photography and `{colors.soft-cloud}` product backdrops.
 
 ### Decorative Depth
 
-- Corner flourishes: four art-nouveau botanical ornaments (top-left, top-right, bottom-left, bottom-right) in `{colors.accent-gold}`, ~90px arms, framing the hero like a manuscript.
-- Arch brackets: small golden L-shaped corner pieces inset at each corner of the arch images — a picture-frame-within-a-picture device.
-- The lotus-sprig pattern: outlined sprigs ~28px, staggered every ~110px, with 2px dot accents.
+Depth in Nike's system comes entirely from photography, not from CSS effects:
+
+- **Editorial campaign tiles** create depth via cinematic perspective — a runner on a trail, a model in a courtyard — with the Futura display headline overlaid in white or `{colors.ink}` directly on the image.
+- **Product card photography** is shot on flat `{colors.soft-cloud}` to remove any background depth, so the product itself is the only thing with form on the page.
+- **Sport-category tiles** on the home page are full-bleed cinematic photography with a small `{component.button-outline-on-image}` pill anchored at the bottom-left, giving a moment of crisp white pill against atmospheric image.
 
 ## Shapes
 
 ### Border Radius Scale
 
-| Token            | Value                   | Use                                     |
-| ---------------- | ----------------------- | --------------------------------------- |
-| `{rounded.xs}`   | 4px                     | Micro chips                             |
-| `{rounded.sm}`   | 6px                     | Badges inset                            |
-| `{rounded.md}`   | 8px                     | Product images, inputs                  |
-| `{rounded.lg}`   | 12px                    | Product cards                           |
-| `{rounded.xl}`   | 16px                    | Collection tiles                        |
-| `{rounded.xxl}`  | 24px                    | CTA band                                |
-| `{rounded.pill}` | 9999px                  | All buttons, sale badges                |
-| `{rounded.arch}` | 9999px 9999px 12px 12px | THE signature: jharokha arch image mask |
+| Token            | Value  | Use                                                                                        |
+| ---------------- | ------ | ------------------------------------------------------------------------------------------ |
+| `{rounded.none}` | 0px    | Cards, campaign tiles, product imagery, navigation, footer — every container in the system |
+| `{rounded.sm}`   | 18px   | Avatar / icon container in member-benefit lockups                                          |
+| `{rounded.md}`   | 24px   | Search pill, search submit, filter input                                                   |
+| `{rounded.lg}`   | 30px   | Every CTA pill — primary, secondary, on-image, filter chip, geo-selector, "Notify Me"      |
+| `{rounded.full}` | 9999px | Color swatch dots and circular icon buttons (back, share, favorite, carousel paddle)       |
 
-### Photography & Imagery
+### Photography Geometry
 
-- Product photos: warm-lit lamp silhouettes against amber/blue walls — the glow is the hero, shot in dark rooms so the golden projection reads.
-- Arch crop applied to editorial/hero imagery; product grid uses standard rounded squares (commerce legibility beats motif repetition at small size).
-- No lifestyle stock; every image is the product doing its one trick — casting the shadow.
+- **Product cards:** consistent 1:1 square or near-square (~4:5 portrait on tall product crops), full-bleed within the card with no padding, sitting on `{colors.soft-cloud}` backdrop.
+- **Editorial campaign hero:** ~16:9 or wider cinematic crop, full-bleed across the content max-width, with the Futura display headline burned into the lower-left or upper-left third.
+- **Sport-category rail:** 4:5 portrait full-bleed thumbnails with a small CTA pill anchored bottom-left.
+- **PDP main image:** square primary image with vertical thumbnail rail to its left (~5–7 thumbnails stacked at small size), enabling rapid color/angle browsing without leaving the page.
+- **Avatar / category icon cards:** centered illustrated icon at ~80–96px on `{colors.canvas}` with `{typography.caption-md}` label below.
 
 ## Components
 
-### Top Navigation
-
-**`top-nav`** — 72px, `{colors.canvas}`, 1px `{colors.hairline}` bottom border. Left: "iZoro" wordmark (italic Playfair 600, `{colors.ink}`, 22px). Center-left menu: Home · Catalog · About Us · Contact Us · Collection in `{typography.nav-link}`. Right cluster: search, account, cart icons (~20px, ink, 40px hit areas).
+> **No hover states documented** per system policy. Each spec covers Default and Active/Pressed only; variants live as separate `components:` entries in the front matter.
 
 ### Buttons
 
-**`button-primary`** — Rust pill. `{colors.primary}` fill, `{colors.on-primary}` text, Inter 600 15px, padding 16×32, height 52px, full pill radius. Labels: "Shop shadow lamps", "Explore the collection", "Shop gifts".
+**`button-primary`** — the universal Nike CTA
 
-**`button-secondary`** — Outline pill. Transparent, 1.5px `{colors.primary}` border, `{colors.body-strong}` text. Used for the lower-commitment twin CTA ("Find a gift").
+- Background `{colors.ink}`, text `{colors.on-primary}`, type `{typography.button-md}`, padding `16px 32px`, height `{spacing.section}` (48px), rounded `{rounded.lg}` (30px pill).
+- Used on every primary action in the system: "Sign Up", "Notify Me", "Buy", "Türkiye" geo-confirm, "Shop" overlay on sport tiles, "Continue".
+- Pressed state lives in `button-primary-active` — the bg stays `{colors.ink}` while the surface shrinks to `scale(0.5)` with `opacity: 0.5` (Nike's signature "tap collapse" feedback that's extracted across all five pages).
 
-**`button-on-dark`** — Cream pill on umber bands (inverted for the CTA band/footer CTAs).
+**`button-secondary`** — soft alternative on light surfaces
 
-### Hero
+- Background `{colors.soft-cloud}`, text `{colors.ink}`, type `{typography.button-md}`, padding `16px 32px`, rounded `{rounded.lg}`.
+- Used as the lower-emphasis alternate when a primary CTA already exists, e.g., "United States" geo-decline next to the black "Türkiye" confirm; "Cancel" or "Discover More" on light cards.
 
-**`hero-section`** — Patterned ivory, corner flourishes, three-part composition. Heading `{typography.display-xl}` in `{colors.ink}` — the maroon-on-ivory contrast IS the brand. Sub `{typography.body-md}` `{colors.body}`, max 520px, centered. Button row: primary + secondary pills side by side, centered, 16px gap. Flanking **`hero-arch-image`** (~300px wide, ~360px tall): warm lamp photography arch-cropped with golden corner brackets.
+**`button-outline-on-image`** — overlay CTA on photography
 
-### Product Grid ("Lamps for every bhakt")
+- Background `{colors.canvas}`, text `{colors.ink}`, type `{typography.button-md}`, padding `12px 24px`, rounded `{rounded.lg}`.
+- The crisp white pill that anchors the bottom-left of every full-bleed sport-category and editorial campaign tile.
 
-**`product-card`** — `{colors.surface-card}`, radius 12, hairline border, 16px padding, 4-up grid. Composition: 1:1 image (`{rounded.md}`) → optional **`sale-badge`** (rust pill, "-55%" or "Save 55%") overlaid top-left → title `{typography.title-sm}` 2-line clamp → price row: **`price-sale`** (Inter 600) + **`price-compare`** (struck, muted). "View all" text-link top-right of the section head.
+**`button-icon-circular`** — chrome icon controls
 
-### Feature Band ("Switch it on. Watch the wall come alive.")
+- Background `{colors.soft-cloud}` or transparent, icon `{colors.ink}`, rounded `{rounded.full}`, size 40px.
+- Used for back-arrow, carousel paddle (left/right), wishlist heart, share, and "Hide Filters" toggle.
 
-**`feature-band`** — Patterned ivory; `{typography.display-md}` headline; 3-up **`feature-item`** grid: 28px rust line-icon, `{typography.title-md}` title, `{typography.body-sm}` body. Copy pillars: precision printing, warm LED glow, made-for-your-space gifting.
+**`filter-chip`** + **`filter-chip-active`**
 
-### Collections ("Pick your world")
+- Default: background `{colors.canvas}`, text `{colors.ink}`, 1px hairline `{colors.hairline}`, type `{typography.button-md}`, rounded `{rounded.lg}`, padding `8px 16px`.
+- Active: background `{colors.ink}`, text `{colors.on-primary}` — the chip flips fully inverted when selected. No middle state.
 
-**`collection-tile`** — Large `{rounded.xl}` card, full-bleed imagery with bottom gradient scrim (`{colors.surface-dark}cc → transparent`), title in `{typography.display-sm}` cream. Categories: Indian Heritage & Spiritual · Anime & Gaming · Harry Potter & Fantasy · Bowls & Home Decor. One line of positioning above: "Devotion, fandom, or a bit of everyday magic."
+### Inputs & Forms
 
-### Craft Band ("Printed in-house, one layer at a time.")
+**`search-pill`** + **`search-pill-focused`**
 
-**`craft-band`** — `{colors.surface-cream-strong}` solid band (no pattern), centered `{typography.title-lg}` + body, single primary pill CTA "Explore the collection".
+- Default: background `{colors.soft-cloud}`, text `{colors.ink}`, type `{typography.body-md}`, rounded `{rounded.md}` (24px), padding `8px 16px`, height `40px`. Anchored to the right of the primary nav with a small magnifier icon.
+- Focused: background `{colors.canvas}`, 2px solid border `{colors.ink}`, with a 12px outer halo of `{colors.soft-cloud}` (the system's only "focus ring" effect). The pill shape stays `{rounded.md}` so the halo reads as a soft glove, not a hard outline.
 
-### CTA Band ("A gift that keeps glowing…")
+### Cards & Containers
 
-**`cta-band`** — `{colors.surface-dark}` umber, `{rounded.xxl}`, 64px padding, centered `{typography.display-md}` in `{colors.on-dark}` + **`button-on-dark`** "Shop gifts". Festival-anchored gifting copy (Diwali, Navratri, housewarmings).
+**`product-card`**
 
-### Footer
+- Container: background `{colors.canvas}`, rounded `{rounded.none}`, padding 0, no shadow.
+- Image area: `{component.product-card-image}` — full-bleed product photo on `{colors.soft-cloud}` square.
+- Below image (in this order with `{spacing.sm}` between): swatch dot row (3–6 dots at 12px circular), promo badge if applicable (`{component.badge-promo}` "Just In", "Coming Soon", "Recycled Materials"), product name `{typography.body-strong}` `{colors.ink}`, category subtitle `{typography.caption-md}` `{colors.mute}`, price row.
+- Price row: regular price `{typography.body-strong}` `{colors.ink}`. If on sale: discounted price `{colors.sale}` followed by strike-through original `{colors.mute}` followed by "% off" in `{colors.sale}`.
 
-**`footer`** — `{colors.surface-dark}`, `{colors.on-dark-soft}` text, 4-column link grid (Shop / Company / Support / Legal), wordmark in `{colors.on-dark}`, hairline-top border, fine print bottom.
+**`campaign-tile`** — the brand's signature editorial unit
 
-### Tags / Badges
+- Full-bleed photography with `{typography.display-campaign}` headline burned in (uppercase, 96px, line-height 0.9).
+- Headline color is whichever of `{colors.canvas}` or `{colors.ink}` reads against the underlying image — not parameterized; chosen per-asset.
+- A single `{component.button-outline-on-image}` pill anchored bottom-left of the tile carries the call-to-action.
 
-**`sale-badge`** — rust pill, cream text, "-38%" to "-57%" — always present on this store; compare-at anchoring is a core merchandising tactic (e.g., Hanuman Mini: ₹499 vs ₹1,099).
+**`category-icon-card`**
+
+- Container: background `{colors.canvas}`, rounded `{rounded.none}`.
+- Centered category illustration (~80px) + label `{typography.caption-md}` `{colors.ink}` directly below. Used in the "Latest in Clothing" 4–8-up icon strip on `/men`.
+
+**`member-benefit-card`**
+
+- Full-bleed photographic card on a dark image background; copy slot at the bottom-left with `{typography.heading-lg}` headline `{colors.on-primary}` and a `{component.button-outline-on-image}` "Explore" pill below.
+- Used in the `/membership` "Member Benefits" 3-up grid.
+
+**`swatch-dot`** + **`swatch-dot-active`**
+
+- 12px circle, rounded `{rounded.full}`, no border in default state. Renders the colorway options on every product card and PDP color picker.
+- Default: filled with the colorway's actual product color (extracted at runtime from the product image), 1px subtle outer ring in `{colors.hairline}` for white/light colorways so they remain visible on `{colors.canvas}`.
+- Active: identical fill with a 2px `{colors.ink}` outer ring and 2px white interior gap, creating Nike's signature concentric-ring "selected" state. No size change between default and active.
+
+**`badge-promo`**
+
+- Background `{colors.canvas}` with 1px hairline `{colors.hairline}`, text `{colors.ink}`, type `{typography.caption-sm}`, rounded `{rounded.lg}`, padding `4px 12px`.
+- Sits on top of product imagery (top-left of card) with copy like "Just In", "Coming Soon", "Recycled Materials", "Member Exclusive".
+
+**`badge-sale-text`**
+
+- Inline price-row text in `{colors.sale}` with no background — the only "badge" in the system that has no container.
+
+### Navigation
+
+**`utility-bar`** — top utility strip
+
+- Background `{colors.soft-cloud}`, text `{colors.ink}`, type `{typography.caption-sm}`, height ~36px, rounded `{rounded.none}`.
+- Right-aligned cluster: "Find a Store · Help · Join Us · Sign In". Always present; never collapses.
+
+**`primary-nav`** — main navigation
+
+- Background `{colors.canvas}`, text `{colors.ink}`, type `{typography.body-strong}` for nav links, height 56–64px, rounded `{rounded.none}`.
+- Layout: Nike swoosh logo at left (32×32), centered nav row ("New & Featured · Men · Women · Kids · Jordan · Nike SKIMS · Sport"), right cluster (search pill, wishlist heart icon, bag icon).
+- The active section gets a 2px-bottom underline in `{colors.ink}` — no background fill.
+
+**Sub-nav strip** (PLP) — appears under primary nav with breadcrumb + sort + hide-filters controls.
+
+- Same `{colors.canvas}` background with a 1px inset hairline-soft bottom edge.
+- Left: breadcrumb in `{typography.caption-md}` `{colors.mute}` separated by " / ".
+- Right: "Hide Filters" toggle + "Sort By: …" dropdown — both in `{typography.button-md}` with chevron icons.
+
+**Top Nav (Mobile)**
+
+- Hamburger menu icon (left), Nike swoosh (center), search + bag icons (right).
+- Search pill collapses into an icon-only button at narrow widths; tapping expands a full-width overlay search pill with `{rounded.md}`.
+- Primary nav collapses into a full-height drawer that slides in from the left, listing nav rows top-down with `{spacing.xl}` vertical padding.
+
+### Signature Components
+
+**`pdp-disclosure-row`** — PDP information accordion rows
+
+- Stacked rows for "View Product Details", "Shipping & Returns", "Reviews (n)" with `{spacing.xl}` vertical padding and a 1px `{colors.hairline}` divider below each.
+- Label `{typography.body-strong}` `{colors.ink}` left-aligned; chevron `{colors.ink}` right-aligned.
+
+**`faq-row`** — `/membership` FAQ accordion
+
+- Identical pattern to `pdp-disclosure-row` but with `{typography.heading-md}` label weight; 1px `{colors.hairline}` divider below each.
+
+**`filter-sidebar`** — PLP left rail
+
+- Container `{colors.canvas}`, rounded `{rounded.none}`.
+- Section headers `{typography.body-strong}` `{colors.ink}` with `{spacing.lg}` (18px) vertical gap between groups.
+- Active filters get a 1px ink underline; counts in parentheses use `{colors.mute}`.
+
+**`footer`**
+
+- Background `{colors.canvas}` with a single 1px `{colors.hairline}` top divider.
+- Four columns: Resources / Help / Company / Promotions & Discounts, each with column header `{typography.body-strong}` `{colors.ink}` and link list `{typography.caption-md}` `{colors.mute}`.
+- Below the columns: a horizontal rule, then a fine-print row with `{typography.utility-xs}` `{colors.mute}` (copyright, locale switcher, terms, privacy, supply-chain act).
 
 ## Do's and Don'ts
 
 ### Do
 
-- Anchor every page on the patterned ivory canvas — the sprig motif and corner flourishes are the brand's stage.
-- Set headlines in maroon Playfair sentence case; let high contrast do the ceremonial work.
-- Use arch crops for hero/editorial imagery with golden corner brackets.
-- Pair every primary rust pill with an outline twin where a soft CTA exists.
-- Keep commerce chrome (prices, badges, buttons) in Inter — function never wears the serif.
-- Alternate cream bands to pace the page; end on the umber CTA band + footer.
+- Reserve `{typography.display-campaign}` exclusively for editorial campaign hero lockups — never use 96px Futura for section headers or product titles.
+- Use `{component.button-primary}` (`{colors.ink}` pill) as the single primary action per viewport. Pair it at most with `{component.button-secondary}` (`{colors.soft-cloud}` pill) for a soft alternative.
+- Stage every product photograph on `{colors.soft-cloud}` — the gray is the system's "studio."
+- Keep all CTAs pill-shaped at `{rounded.lg}` (30px). Never introduce a square or `{rounded.sm}` button.
+- Use `{colors.sale}` only on price rows — never on backgrounds, badges, or chrome.
+- Stack content sections at `{spacing.section}` (48px) rhythm with no decorative dividers between them; the photography's bleed-edge is the divider.
+- Anchor on-image CTAs with `{component.button-outline-on-image}` (white pill) at bottom-left — the system's universal "shop this image" position.
 
 ### Don't
 
-- Don't use pure black or pure white anywhere — the palette lives between maroon and ivory.
-- Don't uppercase the serif headlines or letter-space them wide — that voice belongs to a different brand.
-- Don't remove the sale anchoring — strikethrough + Save badge is the store's conversion engine.
-- Don't square the arch imagery in hero/editorial slots — the jharokha is the signature.
-- Don't introduce cool tones (blue/gray/green accents) outside product photography.
-- Don't use drop shadows as default elevation — hairlines and band contrast first.
+- Don't introduce drop shadows or card elevation. Cards sit flat on the page; the only depth cue is the 1px inset hairline on sticky bars.
+- Don't use any of the category accent colors (`{colors.accent-pink}`, `{colors.accent-purple-soft}`, `{colors.accent-teal}`) for primary chrome — they belong to swatch dots, soft tile fills, and editorial moments only.
+- Don't replace `{colors.ink}` with a near-black gray like `{colors.charcoal}` for a CTA — Nike's primary pill is true `#111111`.
+- Don't pad inside product cards. The image is full-bleed; metadata sits directly below with `{spacing.sm}` (8px) between rows.
+- Don't put two campaign-tile lockups in the same row at the same scale — Nike alternates a single full-bleed editorial tile with a 2-up or 4-up product/category grid.
+- Don't underline anything other than `{typography.link-md}` inline links and the active primary-nav indicator. Buttons, headings, and prices stay un-underlined.
+- Don't introduce a third button shape. Pill or icon-circular — that's the entire button shape vocabulary.
 
 ## Responsive Behavior
 
 ### Breakpoints
 
-| Name    | Width       | Key Changes                                                                                                                                          |
-| ------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mobile  | &lt; 768px  | Hamburger nav; hero h1 68→36px; arches stack below text (or hide right arch); product grid 2-up; collection tiles 1-up; corner flourishes shrink 50% |
-| Tablet  | 768–1024px  | Product grid 3-up; arches shrink to ~220px; nav items compress                                                                                       |
-| Desktop | 1024–1440px | Full composition; 4-up grid                                                                                                                          |
-| Wide    | &gt; 1440px | Max-width 1200px holds; pattern extends                                                                                                              |
+| Name             | Width      | Key Changes                                                                                            |
+| ---------------- | ---------- | ------------------------------------------------------------------------------------------------------ |
+| ultrawide        | 1920px+    | Content max-width holds at ~1440px; outer gutters grow to ~80px on each side                           |
+| desktop-large    | 1440px     | Default desktop layout — 3-up product grid, 4-up clothing strip, full primary nav                      |
+| desktop          | 1200px     | Same as large with slightly narrower outer gutters                                                     |
+| desktop-small    | 1024px     | Filter sidebar starts compressing; sport rail shows ~3 visible tiles                                   |
+| tablet           | 1023–961px | 3-up PLP collapses to 2-up; "Hide Filters" becomes a default toggle                                    |
+| tablet-narrow    | 960–640px  | Primary nav center cluster collapses to a hamburger drawer; search pill becomes icon-only              |
+| mobile-landscape | 639–600px  | 2-up PLP collapses to 1-up; product cards become full-width with image and metadata stacking           |
+| mobile           | 599–320px  | Single-column everything; campaign tiles render at full screen width with shorter Futura sizes (~64px) |
 
 ### Touch Targets
 
-- All buttons 52px height (≥44px WCAG).
-- Nav icons 40×40px; cart has count badge.
+All interactive elements meet WCAG AAA (44×44px minimum). Pills (`{component.button-primary}`, `{component.button-secondary}`) sit at 48px height with 32px horizontal padding. Icon-circular buttons (`{component.button-icon-circular}`) sit at 40px — Nike's PDP carousel paddle and wishlist heart sit just under AAA but above AA at 40×40, with hit-target padding extending the tappable area to 48px+. Filter-chip pills are 40px height with 16px padding.
 
 ### Collapsing Strategy
 
-- Hero three-part → single column: text, then arches side-by-side (2-up) below.
-- Feature items 3-up → 1-up stacked.
-- CTA band padding 64 → 32px; headline scales down two steps.
+- **Primary nav:** desktop center cluster → mobile drawer triggered by hamburger at left of the swoosh.
+- **PLP grid:** 3-up → 2-up → 1-up at 1023, 599, and below; gutters drop from `{spacing.sm}` to `{spacing.xs}` on mobile.
+- **Filter sidebar:** 220px fixed → "Hide Filters" toggle → off-canvas full-screen filter drawer at mobile.
+- **Sport rail:** desktop horizontal scroll with ~5 visible → mobile horizontal scroll with ~1.5 visible (peek-next-card pattern).
+- **Section spacing:** `{spacing.section}` 48px desktop → 32px tablet → 24px mobile to keep editorial rhythm tight on small screens.
+- **Editorial campaign headline:** desktop 96px → tablet 64px → mobile 48px, line-height stays at 0.9 across all sizes.
 
 ### Image Behavior
 
-- Product images lazy-load with a cream placeholder matching `{colors.surface-soft}`.
-- Arch crops keep top-center focal point safe at all breakpoints.
+- Product imagery is responsive at the same 1:1 ratio across all breakpoints — the image scales, the ratio doesn't.
+- Editorial campaign tiles use art-direction crops: a 16:9 wide hero on desktop swaps to a 4:5 portrait on mobile so the figure stays centered and the headline still has burn-in space.
+- All non-critical product imagery is lazy-loaded as the user scrolls into the next grid row.
 
 ## Iteration Guide
 
-1. Focus on ONE component at a time; reference its YAML key (`{component.product-card}`, `{component.hero-arch-image}`).
-2. Variants (`-active`, `-hover`, `-disabled`) are separate entries.
-3. Use `{token.refs}` everywhere — never inline hex.
-4. Never document hover beyond what the system encodes.
-5. Headlines stay maroon Playfair sentence case; commerce chrome stays Inter. The split is unbreakable.
-6. Ivory + maroon + rust + soft gold is the quaternity. No fourth accent.
-7. When in doubt about emphasis: bigger Playfair before bolder weight.
+1. Focus on ONE component at a time. Pull its YAML entry from the front matter and verify every property resolves.
+2. Reference component names and tokens directly (`{colors.ink}`, `{component.button-primary-active}`, `{rounded.lg}`) — do not paraphrase color names or radii in prose.
+3. Run `npx @google/design.md lint DESIGN.md` after edits — `broken-ref`, `contrast-ratio`, and `orphaned-tokens` warnings flag issues automatically.
+4. Add new variants as separate component entries (`-active`, `-disabled`, `-focused`) — do not bury them inside prose. Nike's pressed state (`scale(0.5) opacity 0.5`) is intentional and must be its own entry, not a hover stand-in.
+5. Default body to `{typography.body-md}`; reach for `{typography.body-strong}` for product names and primary nav links; reserve `{typography.display-campaign}` strictly for hero campaign lockups.
+6. Keep `{colors.ink}` scarce per viewport — if more than one solid-black pill or block appears in the same fold, neutralize one to `{component.button-secondary}` or `{component.button-outline-on-image}`.
+7. When introducing a new component, ask whether it can be expressed with the existing pill + flat-card + photography-on-`{colors.soft-cloud}` vocabulary before adding new tokens. The system's strength is that it almost never needs new ones.
 
 ## Known Gaps
 
-- Screenshot capture succeeded only for the desktop hero viewport; the product grid, feature band, collections, craft band, CTA band, and footer are reconstructed from the page's full text content + the observed design system. Their specs are high-confidence inferences, not pixel-verified — hex values are eyeballed from the hero render, expect ±5% variance.
-- Tablet and mobile viewport screenshots failed to render on the capture services; responsive behavior is inferred from content structure and standard Shopify-theme behavior.
-- The exact typeface confirmation (Playfair vs. Cormorant vs. theme default) needs a font-face inspection of the site's CSS when tool access allows.
-- Cart/checkout, product detail pages, and the "Collection" page are separate surfaces not captured here — this document covers the homepage marketing system only.
-- The lotus-sprig pattern and corner flourishes are image/SVG assets, not formalized tokens; treat them as brand background assets at ~8% opacity.
+- **Mobile screenshots not captured** — responsive behavior described above synthesizes Nike's known mobile pattern (hamburger drawer, 1-up grid, headline downscale) from desktop evidence and the breakpoint list extracted from tokens.
+- **Hover states not documented** by system policy — Nike's CSS uses `--pds-color-element-hover` and `--pds-color-text-hover` tokens but these are not included here.
+- **Dialog / modal styling** beyond the geo-selector and the country-confirmation pill pair could not be confirmed from the captured surfaces; bag, wishlist, and login overlays are not documented.
+- **Form field styling** for checkout, sign-up, and address forms is not present in the captured surfaces — only the search pill is documented.
+- **Bag and wishlist** icon-state variants (filled count badges) not visible in the captured pages.

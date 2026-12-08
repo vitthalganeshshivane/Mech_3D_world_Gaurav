@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, RotateCcw } from 'lucide-react';
+import { SlidersHorizontal, RotateCcw } from 'lucide-react';
 import api from '../../services/api';
 import ProductCard from '../../components/products/ProductCard';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
@@ -18,6 +18,7 @@ export default function ProductsPage() {
   const [colours, setColours] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showFilters, setShowFilters] = useState(true);
 
   const filters = {
     search: searchParams.get('search') || '',
@@ -39,7 +40,7 @@ export default function ProductsPage() {
   };
 
   useEffect(() => {
-    document.title = 'Product Catalogue — Mech3D World';
+    document.title = 'Catalogue — Mech3D World';
     Promise.all([
       api.get('/categories'),
       api.get('/materials'),
@@ -107,68 +108,74 @@ export default function ProductsPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div>
-          <h1 className="text-3xl font-display font-bold text-slate-900">Product Catalogue</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            {pagination.total} published product{pagination.total === 1 ? '' : 's'}
-          </p>
-        </div>
+    <div>
+      {/* Sticky Sub-nav Strip */}
+      <div className="bg-white hairline-inset-bottom sticky top-[92px] z-20">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-[24px] font-medium text-[#111111]">
+              Catalogue ({pagination.total})
+            </h1>
+          </div>
 
-        <div className="flex items-center gap-3">
-          <select
-            value={filters.sort}
-            onChange={(e) => updateFilter('sort', e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-          >
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-            <option value="name_asc">Name: A to Z</option>
-            <option value="name_desc">Name: Z to A</option>
-          </select>
+          <div className="flex items-center gap-6 text-base font-medium text-[#111111]">
+            <button
+              type="button"
+              onClick={() => setShowFilters((s) => !s)}
+              className="inline-flex items-center gap-2"
+            >
+              <span>{showFilters ? 'Hide Filters' : 'Show Filters'}</span>
+              <SlidersHorizontal className="w-4 h-4" />
+            </button>
+
+            <select
+              value={filters.sort}
+              onChange={(e) => updateFilter('sort', e.target.value)}
+              className="bg-transparent text-[#111111] font-medium text-base outline-none cursor-pointer"
+            >
+              <option value="newest">Sort By: Newest</option>
+              <option value="oldest">Sort By: Oldest</option>
+              <option value="price_asc">Price: Low-High</option>
+              <option value="price_desc">Price: High-Low</option>
+              <option value="name_asc">Name: A-Z</option>
+              <option value="name_desc">Name: Z-A</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Sidebar Filters */}
-        <aside className="lg:col-span-3 space-y-5">
-          <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-semibold text-sm text-slate-900">
-                <SlidersHorizontal className="w-4 h-4" /> Filters
-              </span>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 flex flex-col lg:flex-row gap-8">
+        {/* Left Filter Rail (~220px) */}
+        {showFilters && (
+          <aside className="w-full lg:w-[220px] shrink-0 space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#cacacb]">
+              <span className="text-base font-medium text-[#111111]">Filters</span>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-xs font-medium text-amber-600 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium underline text-[#707072] hover:text-[#111111]"
               >
-                <RotateCcw className="w-3 h-3" /> Reset
+                <RotateCcw className="w-3 h-3" /> Clear
               </button>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Search</label>
-              <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                <input
-                  type="text"
-                  value={filters.search}
-                  onChange={(e) => updateFilter('search', e.target.value)}
-                  placeholder="Name, SKU, tag..."
-                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm"
-                />
-              </div>
+            <div className="pb-4 border-b border-[#cacacb] space-y-2">
+              <label className="block text-sm font-medium text-[#111111]">Search</label>
+              <input
+                type="text"
+                value={filters.search}
+                onChange={(e) => updateFilter('search', e.target.value)}
+                placeholder="Keyword or SKU"
+                className="search-pill-input w-full text-sm"
+              />
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Category</label>
+            <div className="pb-4 border-b border-[#cacacb] space-y-2">
+              <label className="block text-sm font-medium text-[#111111]">Category</label>
               <select
                 value={filters.category}
                 onChange={(e) => updateFilter('category', e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full bg-[#f5f5f5] rounded-full px-3 py-2 text-sm text-[#111111] outline-none"
               >
                 <option value="">All Categories</option>
                 {categories.map((c) => (
@@ -178,12 +185,12 @@ export default function ProductsPage() {
             </div>
 
             {subcategories.length > 0 && (
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Subcategory</label>
+              <div className="pb-4 border-b border-[#cacacb] space-y-2">
+                <label className="block text-sm font-medium text-[#111111]">Subcategory</label>
                 <select
                   value={filters.subcategory}
                   onChange={(e) => updateFilter('subcategory', e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full bg-[#f5f5f5] rounded-full px-3 py-2 text-sm text-[#111111] outline-none"
                 >
                   <option value="">All Subcategories</option>
                   {subcategories.map((s) => (
@@ -193,12 +200,12 @@ export default function ProductsPage() {
               </div>
             )}
 
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Material</label>
+            <div className="pb-4 border-b border-[#cacacb] space-y-2">
+              <label className="block text-sm font-medium text-[#111111]">Material</label>
               <select
                 value={filters.material}
                 onChange={(e) => updateFilter('material', e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full bg-[#f5f5f5] rounded-full px-3 py-2 text-sm text-[#111111] outline-none"
               >
                 <option value="">All Materials</option>
                 {materials.map((m) => (
@@ -207,12 +214,12 @@ export default function ProductsPage() {
               </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Colour</label>
+            <div className="pb-4 border-b border-[#cacacb] space-y-2">
+              <label className="block text-sm font-medium text-[#111111]">Colour</label>
               <select
                 value={filters.colour}
                 onChange={(e) => updateFilter('colour', e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full bg-[#f5f5f5] rounded-full px-3 py-2 text-sm text-[#111111] outline-none"
               >
                 <option value="">All Colours</option>
                 {colours.map((col) => (
@@ -221,97 +228,87 @@ export default function ProductsPage() {
               </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Price Range (INR)</label>
+            <div className="pb-4 border-b border-[#cacacb] space-y-2">
+              <label className="block text-sm font-medium text-[#111111]">Price Range (INR)</label>
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="number"
                   placeholder="Min"
                   value={filters.priceMin}
                   onChange={(e) => updateFilter('priceMin', e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+                  className="w-full bg-[#f5f5f5] rounded-full px-3 py-1.5 text-sm outline-none"
                 />
                 <input
                   type="number"
                   placeholder="Max"
                   value={filters.priceMax}
                   onChange={(e) => updateFilter('priceMax', e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+                  className="w-full bg-[#f5f5f5] rounded-full px-3 py-1.5 text-sm outline-none"
                 />
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Max Dimensions (mm)</label>
+            <div className="pb-4 border-b border-[#cacacb] space-y-2">
+              <label className="block text-sm font-medium text-[#111111]">Max Dimensions (mm)</label>
               <div className="grid grid-cols-3 gap-1.5">
                 <input
                   type="number"
                   placeholder="L"
                   value={filters.maxLength}
                   onChange={(e) => updateFilter('maxLength', e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                  className="w-full bg-[#f5f5f5] rounded-full px-2.5 py-1.5 text-xs outline-none"
                 />
                 <input
                   type="number"
                   placeholder="W"
                   value={filters.maxWidth}
                   onChange={(e) => updateFilter('maxWidth', e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                  className="w-full bg-[#f5f5f5] rounded-full px-2.5 py-1.5 text-xs outline-none"
                 />
                 <input
                   type="number"
                   placeholder="H"
                   value={filters.maxHeight}
                   onChange={(e) => updateFilter('maxHeight', e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                  className="w-full bg-[#f5f5f5] rounded-full px-2.5 py-1.5 text-xs outline-none"
                 />
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Availability</label>
-              <select
-                value={filters.availability}
-                onChange={(e) => updateFilter('availability', e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              >
-                <option value="">Any</option>
-                <option value="available_for_enquiry">Available for Enquiry</option>
-                <option value="made_to_order">Made to Order</option>
-              </select>
-            </div>
-
-            <div className="space-y-2 pt-1 text-sm">
-              <label className="flex items-center gap-2">
+            <div className="space-y-2.5 text-sm font-medium text-[#111111]">
+              <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={filters.customizable === 'true'}
                   onChange={(e) => updateFilter('customizable', e.target.checked ? 'true' : '')}
+                  className="accent-[#111111]"
                 />
-                <span>Customizable only</span>
+                <span>Customizable</span>
               </label>
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={filters.featured === 'true'}
                   onChange={(e) => updateFilter('featured', e.target.checked ? 'true' : '')}
+                  className="accent-[#111111]"
                 />
-                <span>Featured only</span>
+                <span>Featured</span>
               </label>
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={filters.madeToOrder === 'true'}
                   onChange={(e) => updateFilter('madeToOrder', e.target.checked ? 'true' : '')}
+                  className="accent-[#111111]"
                 />
-                <span>Made to order</span>
+                <span>Made to Order</span>
               </label>
             </div>
-          </div>
-        </aside>
+          </aside>
+        )}
 
-        {/* Product Grid */}
-        <div className="lg:col-span-9">
+        {/* Product Grid (3-up desktop, 2-up tablet, 1-up mobile, 8px gutters) */}
+        <div className="flex-1 min-w-0">
           {loading ? (
             <LoadingSpinner label="Loading catalogue..." />
           ) : error ? (
@@ -321,36 +318,33 @@ export default function ProductsPage() {
               title="No matching products found"
               description="Try adjusting or clearing your filters to see more products."
               action={
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium"
-                >
+                <button type="button" onClick={resetFilters} className="btn-nike-primary">
                   Clear All Filters
                 </button>
               }
             />
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-2 gap-y-8 sm:gap-x-4">
                 {products.map((p) => (
                   <ProductCard key={p._id} product={p} />
                 ))}
               </div>
 
               {pagination.totalPages > 1 && (
-                <div className="mt-8 flex items-center justify-center gap-2">
+                <div className="mt-12 flex items-center justify-center gap-2">
                   {Array.from({ length: pagination.totalPages }).map((_, idx) => {
                     const pageNum = idx + 1;
+                    const active = pagination.page === pageNum;
                     return (
                       <button
                         key={pageNum}
                         type="button"
                         onClick={() => updateFilter('page', String(pageNum))}
-                        className={`px-3.5 py-1.5 rounded-lg text-sm font-medium border ${
-                          pagination.page === pageNum
-                            ? 'bg-slate-900 text-white border-slate-900'
-                            : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                        className={`px-4 py-2 rounded-full text-sm font-medium border ${
+                          active
+                            ? 'bg-[#111111] text-white border-[#111111]'
+                            : 'bg-white text-[#111111] border-[#cacacb]'
                         }`}
                       >
                         {pageNum}

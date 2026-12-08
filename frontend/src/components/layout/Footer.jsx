@@ -1,59 +1,59 @@
 import { Link } from 'react-router-dom';
-import { Box } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 
 export default function Footer() {
   const { settings } = useSettings();
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-white border-t border-[#cacacb] mt-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
-          <div className="flex items-center gap-2 text-white font-display font-bold text-lg">
-            <Box className="w-5 h-5 text-amber-400" />
-            <span>{settings?.businessName || 'Mech3D World'}</span>
-          </div>
-          <p className="text-sm text-slate-400 mt-3 leading-relaxed">
-            {settings?.footerText ||
-              'Precision 3D printing and enquiry-driven custom additive manufacturing.'}
-          </p>
-        </div>
-
-        <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Platform</h4>
-          <ul className="space-y-2 text-sm">
-            <li><Link to="/products" className="hover:text-white">Product Catalogue</Link></li>
-            <li><Link to="/custom-printing" className="hover:text-white">Custom 3D Printing</Link></li>
-            <li><Link to="/services" className="hover:text-white">Services</Link></li>
-            <li><Link to="/about" className="hover:text-white">About Us</Link></li>
+          <h4 className="text-base font-medium text-[#111111] mb-4">Resources</h4>
+          <ul className="space-y-2.5 text-sm font-medium text-[#707072]">
+            <li><Link to="/products" className="hover:text-[#111111]">Product Catalogue</Link></li>
+            <li><Link to="/custom-printing" className="hover:text-[#111111]">Custom 3D Printing</Link></li>
+            <li><Link to="/services" className="hover:text-[#111111]">Manufacturing Services</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Legal & Support</h4>
-          <ul className="space-y-2 text-sm">
-            <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
-            <li><Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
-            <li><Link to="/terms-and-conditions" className="hover:text-white">Terms & Conditions</Link></li>
-            <li><Link to="/admin/login" className="hover:text-white text-slate-500">Admin Portal</Link></li>
+          <h4 className="text-base font-medium text-[#111111] mb-4">Help</h4>
+          <ul className="space-y-2.5 text-sm font-medium text-[#707072]">
+            <li><Link to="/contact" className="hover:text-[#111111]">Contact Us</Link></li>
+            <li><Link to="/account/enquiries" className="hover:text-[#111111]">Enquiry Status</Link></li>
+            <li><Link to="/account/cart" className="hover:text-[#111111]">Enquiry Bag</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Contact</h4>
-          <div className="space-y-1.5 text-sm text-slate-400">
-            {settings?.contactEmail && <p>Email: {settings.contactEmail}</p>}
-            {settings?.contactMobile && <p>Phone: {settings.contactMobile}</p>}
+          <h4 className="text-base font-medium text-[#111111] mb-4">Company</h4>
+          <ul className="space-y-2.5 text-sm font-medium text-[#707072]">
+            <li><Link to="/about" className="hover:text-[#111111]">About {settings?.businessName || 'Mech3D World'}</Link></li>
+            <li><Link to="/admin/login" className="hover:text-[#111111]">Admin Portal</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-base font-medium text-[#111111] mb-4">Studio Contact</h4>
+          <div className="space-y-2 text-sm font-medium text-[#707072]">
+            {settings?.contactEmail && <p>{settings.contactEmail}</p>}
+            {settings?.contactMobile && <p>{settings.contactMobile}</p>}
             {settings?.address && <p>{settings.address}</p>}
             {!settings?.contactEmail && !settings?.contactMobile && !settings?.address && (
-              <p className="text-slate-500 italic">Contact details configurable by administrator.</p>
+              <p>Configurable in Admin Settings</p>
             )}
           </div>
         </div>
       </div>
 
-      <div className="border-t border-slate-900 py-4 px-4 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} {settings?.businessName || 'Mech3D World'}. All rights reserved.
+      <div className="border-t border-[#cacacb]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-[11px] font-medium text-[#707072]">
+          <span>© {new Date().getFullYear()} {settings?.businessName || 'Mech3D World'}. All Rights Reserved.</span>
+          <div className="flex flex-wrap gap-6">
+            <Link to="/terms-and-conditions" className="hover:text-[#111111]">Terms &amp; Conditions</Link>
+            <Link to="/privacy-policy" className="hover:text-[#111111]">Privacy Policy</Link>
+          </div>
+        </div>
       </div>
     </footer>
   );

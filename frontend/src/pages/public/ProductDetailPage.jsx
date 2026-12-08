@@ -1,14 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  ShoppingBag,
-  Send,
   Heart,
   FolderPlus,
   MessageCircle,
   Box,
   Star,
-  CreditCard,
+  ChevronDown,
+  ChevronUp,
   CheckCircle2,
   X,
 } from 'lucide-react';
@@ -36,10 +35,12 @@ export default function ProductDetailPage() {
   const [activeImage, setActiveImage] = useState('');
   const [show3D, setShow3D] = useState(false);
 
-  // Modals & forms
+  const [openSpecs, setOpenSpecs] = useState(true);
+  const [openPayment, setOpenPayment] = useState(false);
+  const [openReviews, setOpenReviews] = useState(true);
+
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const [collectionModalOpen, setCollectionModalOpen] = useState(false);
-  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [collections, setCollections] = useState([]);
   const [addresses, setAddresses] = useState([]);
 
@@ -109,8 +110,11 @@ export default function ProductDetailPage() {
   ];
   const isUnavailable =
     product.availability === 'temporarily_unavailable' || product.availability === 'archived';
-  const displayPrice =
-    product.salePrice !== null && product.salePrice !== undefined ? product.salePrice : product.price;
+  const hasSale =
+    product.salePrice !== null && product.salePrice !== undefined && product.price > product.salePrice;
+  const displayPrice = hasSale ? product.salePrice : product.price;
+  const discountPct = hasSale ? Math.round(((product.price - product.salePrice) / product.price) * 100) : 0;
+
   const whatsappUrl = buildWhatsAppUrl(
     settings?.whatsappNumber,
     `Hello ${settings?.businessName || 'Mech3D World'}, I am interested in "${product.name}" (${window.location.href}).`
@@ -124,7 +128,7 @@ export default function ProductDetailPage() {
       preferredMaterial: enqForm.preferredMaterialId || null,
       preferredColour: enqForm.preferredColourId || null,
     });
-    setActionBanner('Added to your enquiry cart.');
+    setActionBanner('Added to your enquiry bag.');
     setTimeout(() => setActionBanner(''), 2500);
   };
 
@@ -184,124 +188,142 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 space-y-12">
       {actionBanner && (
-        <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-lg text-sm flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4" /> {actionBanner}
+        <div className="bg-[#f5f5f5] border-l-4 border-[#007d48] text-[#111111] px-4 py-3 text-sm font-medium flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#007d48]" /> {actionBanner}
         </div>
       )}
 
-      {/* Main Product Grid */}
+      {/* Main PDP Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left: Gallery & 3D Viewer */}
-        <div className="lg:col-span-7 space-y-4">
-          {product.model3d?.available && (
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setShow3D(false)}
-                className={`px-4 py-2 rounded-lg text-xs font-semibold border ${
-                  !show3D ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'
-                }`}
-              >
-                Product Images
-              </button>
-              <button
-                type="button"
-                onClick={() => setShow3D(true)}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border ${
-                  show3D ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-white text-slate-700 border-slate-300'
-                }`}
-              >
-                <Box className="w-4 h-4" /> Interactive 3D Viewer
-              </button>
+        {/* Left: Vertical Thumbnail Rail + Square Studio Image / 3D Viewer */}
+        <div className="lg:col-span-7 flex flex-col sm:flex-row gap-4">
+          {allImages.length > 1 && !show3D && (
+            <div className="flex sm:flex-col gap-2 order-2 sm:order-1 overflow-x-auto sm:w-16 shrink-0">
+              {allImages.map((img, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setActiveImage(img.url)}
+                  className={`w-16 h-16 bg-[#f5f5f5] overflow-hidden shrink-0 border-2 ${
+                    activeImage === img.url ? 'border-[#111111]' : 'border-transparent'
+                  }`}
+                >
+                  <img src={img.url} alt={img.alt || product.name} className="w-full h-full object-cover" />
+                </button>
+              ))}
             </div>
           )}
 
-          {show3D && product.model3d?.available ? (
-            <Suspense fallback={<LoadingSpinner label="Initializing 3D viewer..." />}>
-              <Model3DViewer model3d={product.model3d} />
-            </Suspense>
-          ) : (
-            <>
-              <div className="aspect-[4/3] bg-white border border-slate-200 rounded-xl overflow-hidden flex items-center justify-center">
+          <div className="flex-1 order-1 sm:order-2 space-y-3">
+            {product.model3d?.available && (
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShow3D(false)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium border ${
+                    !show3D ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#111111] border-[#cacacb]'
+                  }`}
+                >
+                  Photos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShow3D(true)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border ${
+                    show3D ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-[#111111] border-[#cacacb]'
+                  }`}
+                >
+                  <Box className="w-4 h-4" /> 3D View
+                </button>
+              </div>
+            )}
+
+            {show3D && product.model3d?.available ? (
+              <Suspense fallback={<LoadingSpinner label="Initializing 3D viewer..." />}>
+                <Model3DViewer model3d={product.model3d} />
+              </Suspense>
+            ) : (
+              <div className="aspect-square bg-[#f5f5f5] flex items-center justify-center overflow-hidden">
                 {activeImage ? (
-                  <img src={activeImage} alt={product.name} className="w-full h-full object-contain" />
+                  <img src={activeImage} alt={product.name} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="text-slate-400 flex flex-col items-center">
+                  <div className="text-[#9e9ea0] flex flex-col items-center">
                     <Box className="w-12 h-12 mb-2" />
-                    <span className="text-sm">No product image uploaded</span>
+                    <span className="text-sm font-medium">No Image Uploaded</span>
                   </div>
                 )}
               </div>
-              {allImages.length > 1 && (
-                <div className="flex gap-3 overflow-x-auto pb-1">
-                  {allImages.map((img, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setActiveImage(img.url)}
-                      className={`w-20 h-20 rounded-lg border overflow-hidden shrink-0 ${
-                        activeImage === img.url ? 'border-amber-500 ring-2 ring-amber-200' : 'border-slate-200'
-                      }`}
-                    >
-                      <img src={img.url} alt={img.alt || product.name} className="w-full h-full object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
+            )}
+          </div>
         </div>
 
-        {/* Right: Info & Actions */}
-        <div className="lg:col-span-5 space-y-5">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            {product.category && (
-              <Link to={`/categories/${product.category.slug}`} className="hover:text-amber-600 font-medium">
-                {product.category.name}
-              </Link>
-            )}
-            {product.subcategory && <span>/ {product.subcategory.name}</span>}
-            <span className="ml-auto px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium">
+        {/* Right: Product Info, Swatches, Pill CTAs & Disclosure Rows */}
+        <div className="lg:col-span-5 space-y-6">
+          <div>
+            <div className="text-base font-medium text-[#707072]">
+              {product.category?.name}
+              {product.subcategory ? ` / ${product.subcategory.name}` : ''}
+              {' • '}
               {AVAILABILITY_LABELS[product.availability] || product.availability}
-            </span>
+            </div>
+            <h1 className="text-[28px] sm:text-[32px] font-medium text-[#111111] leading-tight mt-1">
+              {product.name}
+            </h1>
           </div>
 
-          <h1 className="text-3xl font-display font-bold text-slate-900">{product.name}</h1>
-
-          {reviewSummary?.reviewCount > 0 && (
-            <div className="flex items-center gap-2 text-sm text-slate-600">
-              <Star className="w-4 h-4 text-amber-500 fill-current" />
-              <span className="font-semibold text-slate-900">{reviewSummary.averageRating}</span>
-              <span>({reviewSummary.reviewCount} approved review{reviewSummary.reviewCount === 1 ? '' : 's'})</span>
-            </div>
-          )}
-
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-bold text-slate-900">
+            <span className={`text-[24px] font-medium ${hasSale ? 'text-[#d30005]' : 'text-[#111111]'}`}>
               {formatCurrency(displayPrice, product.currency)}
             </span>
-            {product.salePrice !== null && product.salePrice !== undefined && product.price > product.salePrice && (
-              <span className="text-base text-slate-400 line-through">
-                {formatCurrency(product.price, product.currency)}
-              </span>
+            {hasSale && (
+              <>
+                <span className="text-base text-[#707072] line-through">
+                  {formatCurrency(product.price, product.currency)}
+                </span>
+                <span className="text-base font-medium text-[#d30005]">{discountPct}% off</span>
+              </>
             )}
           </div>
 
           {product.shortDescription && (
-            <p className="text-slate-600 text-sm leading-relaxed">{product.shortDescription}</p>
+            <p className="text-base text-[#111111] leading-relaxed">{product.shortDescription}</p>
           )}
 
-          {/* Action Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          {/* Colour Swatches */}
+          {product.colours?.length > 0 && (
+            <div className="space-y-2">
+              <div className="text-sm font-medium text-[#111111]">Available Colours</div>
+              <div className="flex flex-wrap gap-3">
+                {product.colours.map((c) => {
+                  const selected = enqForm.preferredColourId === c._id;
+                  return (
+                    <button
+                      key={c._id}
+                      type="button"
+                      onClick={() => setEnqForm((f) => ({ ...f, preferredColourId: selected ? '' : c._id }))}
+                      title={c.name}
+                      className={`w-6 h-6 rounded-full border ${
+                        selected ? 'ring-2 ring-[#111111] ring-offset-2 border-[#111111]' : 'border-[#cacacb]'
+                      }`}
+                      style={{ backgroundColor: c.hexCode || '#111111' }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Primary & Secondary Pill CTAs */}
+          <div className="space-y-3 pt-2">
             <button
               type="button"
               disabled={isUnavailable}
               onClick={handleAddToCart}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 disabled:opacity-40"
+              className="btn-nike-primary w-full"
             >
-              <ShoppingBag className="w-4 h-4" /> Add to Enquiry Cart
+              Add to Enquiry Bag
             </button>
             <button
               type="button"
@@ -311,190 +333,197 @@ export default function ProductDetailPage() {
                 setEnqStatus({ loading: false, error: '', successRef: '' });
                 setEnquiryModalOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 disabled:opacity-40"
+              className="btn-nike-secondary w-full"
             >
-              <Send className="w-4 h-4" /> Get Enquiry
+              Get Individual Enquiry
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={handleWishlist}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-50"
-            >
-              <Heart className="w-3.5 h-3.5" /> Add to Wishlist
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={handleWishlist} className="btn-nike-secondary flex-1 h-10 text-sm px-4">
+              <Heart className="w-4 h-4" /> Favourite
             </button>
-            <button
-              type="button"
-              onClick={openCollections}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-50"
-            >
-              <FolderPlus className="w-3.5 h-3.5" /> Save to Collection
-            </button>
-            <button
-              type="button"
-              onClick={() => setPaymentModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-50"
-            >
-              <CreditCard className="w-3.5 h-3.5" /> View Payment Terms
+            <button type="button" onClick={openCollections} className="btn-nike-secondary flex-1 h-10 text-sm px-4">
+              <FolderPlus className="w-4 h-4" /> Collection
             </button>
             {whatsappUrl && (
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700"
+                aria-label="WhatsApp Contact"
+                className="btn-nike-icon"
               >
-                <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Contact
+                <MessageCircle className="w-4 h-4" />
               </a>
             )}
           </div>
 
-          {/* Specifications */}
-          <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 text-sm">
-            <h3 className="font-semibold text-slate-900">Manufacturing Specifications</h3>
-            <dl className="grid grid-cols-2 gap-y-2 text-xs">
-              <dt className="text-slate-500">Dimensions (L × W × H)</dt>
-              <dd className="font-mono text-slate-900">
-                {product.dimensions?.lengthMm || product.dimensions?.widthMm || product.dimensions?.heightMm
-                  ? `${product.dimensions?.lengthMm || '—'} × ${product.dimensions?.widthMm || '—'} × ${product.dimensions?.heightMm || '—'} mm`
-                  : 'Not provided'}
-              </dd>
-              {product.weightGrams && (
-                <>
-                  <dt className="text-slate-500">Weight</dt>
-                  <dd className="font-mono text-slate-900">{product.weightGrams} g</dd>
-                </>
+          {product.fullDescription && (
+            <p className="text-sm text-[#39393b] whitespace-pre-line leading-relaxed pt-2">
+              {product.fullDescription}
+            </p>
+          )}
+
+          {/* PDP Disclosure Rows */}
+          <div className="border-t border-[#cacacb]">
+            {/* Specifications */}
+            <div className="border-b border-[#cacacb]">
+              <button
+                type="button"
+                onClick={() => setOpenSpecs((o) => !o)}
+                className="w-full py-6 flex items-center justify-between text-base font-medium text-[#111111]"
+              >
+                <span>View Product Details</span>
+                {openSpecs ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+              </button>
+              {openSpecs && (
+                <dl className="pb-6 grid grid-cols-2 gap-y-2 text-sm">
+                  <dt className="text-[#707072]">Dimensions (L × W × H)</dt>
+                  <dd className="text-[#111111] font-medium">
+                    {product.dimensions?.lengthMm || product.dimensions?.widthMm || product.dimensions?.heightMm
+                      ? `${product.dimensions?.lengthMm || '—'} × ${product.dimensions?.widthMm || '—'} × ${product.dimensions?.heightMm || '—'} mm`
+                      : 'Not provided'}
+                  </dd>
+                  {product.weightGrams && (
+                    <>
+                      <dt className="text-[#707072]">Weight</dt>
+                      <dd className="text-[#111111] font-medium">{product.weightGrams} g</dd>
+                    </>
+                  )}
+                  {product.estimatedPrintTime && (
+                    <>
+                      <dt className="text-[#707072]">Est. Print Time</dt>
+                      <dd className="text-[#111111] font-medium">{product.estimatedPrintTime}</dd>
+                    </>
+                  )}
+                  <dt className="text-[#707072]">Customizable</dt>
+                  <dd className="text-[#111111] font-medium">{product.isCustomizable ? 'Yes' : 'Standard'}</dd>
+                  {product.materials?.length > 0 && (
+                    <>
+                      <dt className="text-[#707072]">Materials</dt>
+                      <dd className="text-[#111111] font-medium">{product.materials.map((m) => m.name).join(', ')}</dd>
+                    </>
+                  )}
+                </dl>
               )}
-              {product.estimatedPrintTime && (
-                <>
-                  <dt className="text-slate-500">Est. Print Time</dt>
-                  <dd className="text-slate-900">{product.estimatedPrintTime}</dd>
-                </>
+            </div>
+
+            {/* Payment Terms */}
+            <div className="border-b border-[#cacacb]">
+              <button
+                type="button"
+                onClick={() => setOpenPayment((o) => !o)}
+                className="w-full py-6 flex items-center justify-between text-base font-medium text-[#111111]"
+              >
+                <span>Payment Terms &amp; Policies</span>
+                {openPayment ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+              </button>
+              {openPayment && (
+                <div className="pb-6 text-sm text-[#39393b] space-y-2">
+                  <p>
+                    <strong className="text-[#111111]">Advance:</strong>{' '}
+                    {product.paymentTerms?.advanceType === 'percentage'
+                      ? `${product.paymentTerms.advanceValue}% advance`
+                      : product.paymentTerms?.advanceType === 'fixed'
+                      ? `${formatCurrency(product.paymentTerms.advanceValue, product.currency)} fixed advance`
+                      : 'To be discussed in quotation'}
+                  </p>
+                  {product.paymentTerms?.remainingNote && <p>{product.paymentTerms.remainingNote}</p>}
+                  {product.paymentTerms?.instructions && <p>{product.paymentTerms.instructions}</p>}
+                  {product.paymentTerms?.refundPolicy && <p>Refund: {product.paymentTerms.refundPolicy}</p>}
+                  {product.paymentTerms?.cancellationPolicy && <p>Cancellation: {product.paymentTerms.cancellationPolicy}</p>}
+                </div>
               )}
-              <dt className="text-slate-500">Customizable</dt>
-              <dd className="text-slate-900">{product.isCustomizable ? 'Yes' : 'Standard'}</dd>
-              {product.materials?.length > 0 && (
-                <>
-                  <dt className="text-slate-500">Materials</dt>
-                  <dd className="text-slate-900">{product.materials.map((m) => m.name).join(', ')}</dd>
-                </>
+            </div>
+
+            {/* Reviews */}
+            <div className="border-b border-[#cacacb]">
+              <button
+                type="button"
+                onClick={() => setOpenReviews((o) => !o)}
+                className="w-full py-6 flex items-center justify-between text-base font-medium text-[#111111]"
+              >
+                <span>Reviews ({reviewSummary?.reviewCount || 0})</span>
+                {openReviews ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+              </button>
+              {openReviews && (
+                <div className="pb-6 space-y-6">
+                  {reviews.length === 0 ? (
+                    <p className="text-sm text-[#707072]">No approved reviews yet.</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {reviews.map((r) => (
+                        <div key={r._id} className="space-y-1">
+                          <div className="flex items-center justify-between">
+                            <div className="flex gap-0.5 text-[#111111]">
+                              {Array.from({ length: r.rating }).map((_, idx) => (
+                                <Star key={idx} className="w-3.5 h-3.5 fill-[#111111]" />
+                              ))}
+                            </div>
+                            <span className="text-xs text-[#707072]">{formatDate(r.createdAt)}</span>
+                          </div>
+                          <div className="text-sm font-medium text-[#111111]">{r.title}</div>
+                          <p className="text-sm text-[#39393b]">{r.content}</p>
+                          <div className="text-xs text-[#707072]">— {r.customer?.fullName || 'Customer'}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {customer ? (
+                    <form onSubmit={handleReviewSubmit} className="pt-4 border-t border-[#e5e5e5] space-y-3">
+                      <div className="text-sm font-medium text-[#111111]">Write a Review</div>
+                      {reviewMsg.text && (
+                        <div className={`text-xs font-medium ${reviewMsg.type === 'success' ? 'text-[#007d48]' : 'text-[#d30005]'}`}>
+                          {reviewMsg.text}
+                        </div>
+                      )}
+                      <select
+                        value={reviewForm.rating}
+                        onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}
+                        className="w-full bg-[#f5f5f5] rounded-full px-4 py-2 text-sm"
+                      >
+                        {[5, 4, 3, 2, 1].map((n) => (
+                          <option key={n} value={n}>{n} Star{n > 1 ? 's' : ''}</option>
+                        ))}
+                      </select>
+                      <input
+                        required
+                        value={reviewForm.title}
+                        onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
+                        placeholder="Review title"
+                        className="w-full bg-[#f5f5f5] rounded-full px-4 py-2 text-sm outline-none"
+                      />
+                      <textarea
+                        required
+                        rows={3}
+                        value={reviewForm.content}
+                        onChange={(e) => setReviewForm({ ...reviewForm, content: e.target.value })}
+                        placeholder="Share feedback..."
+                        className="w-full bg-[#f5f5f5] rounded-[18px] p-4 text-sm outline-none"
+                      />
+                      <button type="submit" className="btn-nike-primary h-10 text-sm px-6">
+                        Submit Review
+                      </button>
+                    </form>
+                  ) : (
+                    <p className="text-sm text-[#707072]">
+                      <Link to="/login" className="underline text-[#111111] font-medium">Sign in</Link> to write a review.
+                    </p>
+                  )}
+                </div>
               )}
-              {product.colours?.length > 0 && (
-                <>
-                  <dt className="text-slate-500">Colours</dt>
-                  <dd className="text-slate-900">{product.colours.map((c) => c.name).join(', ')}</dd>
-                </>
-              )}
-            </dl>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Full Description */}
-      {product.fullDescription && (
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
-          <h2 className="text-xl font-display font-bold text-slate-900 mb-3">Product Description</h2>
-          <p className="text-slate-700 text-sm whitespace-pre-line leading-relaxed">{product.fullDescription}</p>
-        </section>
-      )}
-
-      {/* Approved Reviews & Submission */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 space-y-4">
-          <h2 className="text-xl font-display font-bold text-slate-900">Customer Reviews</h2>
-          {reviews.length === 0 ? (
-            <EmptyState title="No approved reviews yet" description="Be the first to share feedback on this product." />
-          ) : (
-            <div className="space-y-3">
-              {reviews.map((r) => (
-                <div key={r._id} className="bg-white border border-slate-200 rounded-xl p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-amber-500">
-                      {Array.from({ length: r.rating }).map((_, idx) => (
-                        <Star key={idx} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
-                    <span className="text-xs text-slate-400">{formatDate(r.createdAt)}</span>
-                  </div>
-                  <h4 className="font-semibold text-slate-900 mt-1">{r.title}</h4>
-                  <p className="text-sm text-slate-600 mt-1">{r.content}</p>
-                  <p className="text-xs text-slate-400 mt-2">— {r.customer?.fullName || 'Customer'}</p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="lg:col-span-5">
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <h3 className="font-semibold text-slate-900 mb-3">Write a Review</h3>
-            {!customer ? (
-              <p className="text-sm text-slate-600">
-                Please <Link to="/login" className="text-amber-600 font-semibold underline">log in</Link> to submit a product review.
-              </p>
-            ) : (
-              <form onSubmit={handleReviewSubmit} className="space-y-3">
-                {reviewMsg.text && (
-                  <div
-                    className={`p-3 rounded-lg text-xs ${
-                      reviewMsg.type === 'success' ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'
-                    }`}
-                  >
-                    {reviewMsg.text}
-                  </div>
-                )}
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Rating</label>
-                  <select
-                    value={reviewForm.rating}
-                    onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  >
-                    {[5, 4, 3, 2, 1].map((n) => (
-                      <option key={n} value={n}>{n} Star{n > 1 ? 's' : ''}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Title</label>
-                  <input
-                    required
-                    value={reviewForm.title}
-                    onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                    placeholder="Summary of your experience"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Review</label>
-                  <textarea
-                    required
-                    rows={3}
-                    value={reviewForm.content}
-                    onChange={(e) => setReviewForm({ ...reviewForm, content: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                    placeholder="Share print quality, finish, or fitment feedback..."
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800"
-                >
-                  Submit Review
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
       {/* Related Products */}
       {relatedProducts?.length > 0 && (
-        <section>
-          <h2 className="text-xl font-display font-bold text-slate-900 mb-4">Related Products</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <section className="pt-6">
+          <h2 className="text-[24px] font-medium text-[#111111] mb-6">You Might Also Like</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-2">
             {relatedProducts.map((rp) => (
               <ProductCard key={rp._id} product={rp} />
             ))}
@@ -505,136 +534,85 @@ export default function ProductDetailPage() {
       {/* Individual Enquiry Modal */}
       {enquiryModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-slate-900">Submit Product Enquiry</h3>
-              <button type="button" onClick={() => setEnquiryModalOpen(false)}>
-                <X className="w-5 h-5 text-slate-500" />
+          <div className="bg-white max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-medium text-[#111111]">Individual Enquiry</h3>
+              <button type="button" onClick={() => setEnquiryModalOpen(false)} className="btn-nike-icon">
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             {enqStatus.successRef ? (
               <div className="space-y-4 text-center py-4">
-                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h4 className="font-bold text-slate-900">Enquiry Submitted!</h4>
-                <p className="text-sm text-slate-600">
-                  Reference Number: <span className="font-mono font-semibold">{enqStatus.successRef}</span>
+                <CheckCircle2 className="w-12 h-12 text-[#007d48] mx-auto" />
+                <h4 className="text-lg font-medium text-[#111111]">Enquiry Submitted</h4>
+                <p className="text-sm text-[#707072]">
+                  Reference: <span className="font-mono font-bold text-[#111111]">{enqStatus.successRef}</span>
                 </p>
                 <div className="flex justify-center gap-3 pt-2">
-                  <Link
-                    to="/account/enquiries"
-                    className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold"
-                  >
-                    View My Enquiries
+                  <Link to="/account/enquiries" className="btn-nike-primary h-10 text-sm px-6">
+                    View Enquiries
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => setEnquiryModalOpen(false)}
-                    className="px-4 py-2 rounded-lg border border-slate-300 text-sm"
-                  >
+                  <button type="button" onClick={() => setEnquiryModalOpen(false)} className="btn-nike-secondary h-10 text-sm px-6">
                     Close
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmitIndividualEnquiry} className="space-y-3 text-sm">
-                {enqStatus.error && (
-                  <div className="p-3 rounded-lg bg-rose-50 text-rose-800 text-xs">{enqStatus.error}</div>
-                )}
-                <div className="bg-slate-50 p-3 rounded-lg text-xs">
-                  <div className="font-semibold text-slate-900">{product.name}</div>
-                  <div className="text-slate-500">
-                    Unit Price: {formatCurrency(displayPrice, product.currency)} • Customer: {customer?.fullName}
+              <form onSubmit={handleSubmitIndividualEnquiry} className="space-y-4 text-sm">
+                {enqStatus.error && <div className="text-xs font-medium text-[#d30005]">{enqStatus.error}</div>}
+                <div className="bg-[#f5f5f5] p-4">
+                  <div className="font-medium text-[#111111]">{product.name}</div>
+                  <div className="text-xs text-[#707072] mt-1">
+                    {formatCurrency(displayPrice, product.currency)} • {customer?.fullName}
                   </div>
                 </div>
-
                 <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">Quantity</label>
-                    <input
-                      type="number"
-                      min={1}
-                      required
-                      value={enqForm.quantity}
-                      onChange={(e) => setEnqForm({ ...enqForm, quantity: Number(e.target.value) })}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2"
-                    />
-                  </div>
+                  <input
+                    type="number"
+                    min={1}
+                    required
+                    value={enqForm.quantity}
+                    onChange={(e) => setEnqForm({ ...enqForm, quantity: Number(e.target.value) })}
+                    className="bg-[#f5f5f5] rounded-full px-4 py-2.5 outline-none"
+                    placeholder="Quantity"
+                  />
                   {product.materials?.length > 0 && (
-                    <div>
-                      <label className="block text-xs font-medium text-slate-600 mb-1">Preferred Material</label>
-                      <select
-                        value={enqForm.preferredMaterialId}
-                        onChange={(e) => setEnqForm({ ...enqForm, preferredMaterialId: e.target.value })}
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2"
-                      >
-                        <option value="">Any / Admin advice</option>
-                        {product.materials.map((m) => (
-                          <option key={m._id} value={m._id}>{m.name}</option>
-                        ))}
-                      </select>
-                    </div>
+                    <select
+                      value={enqForm.preferredMaterialId}
+                      onChange={(e) => setEnqForm({ ...enqForm, preferredMaterialId: e.target.value })}
+                      className="bg-[#f5f5f5] rounded-full px-4 py-2.5 outline-none"
+                    >
+                      <option value="">Any Material</option>
+                      {product.materials.map((m) => <option key={m._id} value={m._id}>{m.name}</option>)}
+                    </select>
                   )}
                 </div>
-
-                {product.colours?.length > 0 && (
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">Preferred Colour</label>
-                    <select
-                      value={enqForm.preferredColourId}
-                      onChange={(e) => setEnqForm({ ...enqForm, preferredColourId: e.target.value })}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2"
-                    >
-                      <option value="">Any</option>
-                      {product.colours.map((c) => (
-                        <option key={c._id} value={c._id}>{c.name}</option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-
                 {addresses.length > 0 && (
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">Delivery Address</label>
-                    <select
-                      value={enqForm.addressId}
-                      onChange={(e) => setEnqForm({ ...enqForm, addressId: e.target.value })}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2"
-                    >
-                      <option value="">Select saved address (optional)</option>
-                      {addresses.map((a) => (
-                        <option key={a._id} value={a._id}>{a.title} — {a.city}</option>
-                      ))}
-                    </select>
-                  </div>
+                  <select
+                    value={enqForm.addressId}
+                    onChange={(e) => setEnqForm({ ...enqForm, addressId: e.target.value })}
+                    className="w-full bg-[#f5f5f5] rounded-full px-4 py-2.5 outline-none"
+                  >
+                    <option value="">Select delivery address (optional)</option>
+                    {addresses.map((a) => <option key={a._id} value={a._id}>{a.title} — {a.city}</option>)}
+                  </select>
                 )}
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Customization Requirements</label>
-                  <textarea
-                    rows={2}
-                    value={enqForm.customizationNotes}
-                    onChange={(e) => setEnqForm({ ...enqForm, customizationNotes: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2"
-                    placeholder="Infill, tolerances, text engraving, or scaling notes..."
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Additional Notes</label>
-                  <textarea
-                    rows={2}
-                    value={enqForm.customerNotes}
-                    onChange={(e) => setEnqForm({ ...enqForm, customerNotes: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={enqStatus.loading}
-                  className="w-full py-2.5 rounded-lg bg-amber-500 text-slate-950 font-semibold hover:bg-amber-400"
-                >
+                <textarea
+                  rows={2}
+                  value={enqForm.customizationNotes}
+                  onChange={(e) => setEnqForm({ ...enqForm, customizationNotes: e.target.value })}
+                  placeholder="Customization requirements..."
+                  className="w-full bg-[#f5f5f5] rounded-[18px] p-4 outline-none"
+                />
+                <textarea
+                  rows={2}
+                  value={enqForm.customerNotes}
+                  onChange={(e) => setEnqForm({ ...enqForm, customerNotes: e.target.value })}
+                  placeholder="Additional notes..."
+                  className="w-full bg-[#f5f5f5] rounded-[18px] p-4 outline-none"
+                />
+                <button type="submit" disabled={enqStatus.loading} className="btn-nike-primary w-full">
                   {enqStatus.loading ? 'Submitting...' : 'Submit Enquiry'}
                 </button>
               </form>
@@ -643,55 +621,19 @@ export default function ProductDetailPage() {
         </div>
       )}
 
-      {/* Payment Terms Modal */}
-      {paymentModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-slate-900">Product Payment Terms</h3>
-              <button type="button" onClick={() => setPaymentModalOpen(false)}>
-                <X className="w-5 h-5 text-slate-500" />
-              </button>
-            </div>
-            <div className="text-sm text-slate-700 space-y-2">
-              <p>
-                <strong>Advance Requirement:</strong>{' '}
-                {product.paymentTerms?.advanceType === 'percentage'
-                  ? `${product.paymentTerms.advanceValue}% advance`
-                  : product.paymentTerms?.advanceType === 'fixed'
-                  ? `${formatCurrency(product.paymentTerms.advanceValue, product.currency)} fixed advance`
-                  : 'To be discussed in quotation'}
-              </p>
-              {product.paymentTerms?.remainingNote && (
-                <p><strong>Remaining Payment:</strong> {product.paymentTerms.remainingNote}</p>
-              )}
-              {product.paymentTerms?.instructions && (
-                <p><strong>Instructions:</strong> {product.paymentTerms.instructions}</p>
-              )}
-              {product.paymentTerms?.refundPolicy && (
-                <p><strong>Refund Policy:</strong> {product.paymentTerms.refundPolicy}</p>
-              )}
-              {product.paymentTerms?.cancellationPolicy && (
-                <p><strong>Cancellation Policy:</strong> {product.paymentTerms.cancellationPolicy}</p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Save to Collection Modal */}
+      {/* Collection Modal */}
       {collectionModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 space-y-4">
+          <div className="bg-white max-w-md w-full p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-slate-900">Save to Collection</h3>
-              <button type="button" onClick={() => setCollectionModalOpen(false)}>
-                <X className="w-5 h-5 text-slate-500" />
+              <h3 className="text-lg font-medium text-[#111111]">Save to Collection</h3>
+              <button type="button" onClick={() => setCollectionModalOpen(false)} className="btn-nike-icon">
+                <X className="w-5 h-5" />
               </button>
             </div>
             {collections.length === 0 ? (
-              <p className="text-sm text-slate-600">
-                You have no collections yet. Create one in <Link to="/account/collections" className="text-amber-600 underline">My Collections</Link>.
+              <p className="text-sm text-[#707072]">
+                No collections yet. Create one in <Link to="/account/collections" className="underline text-[#111111]">My Collections</Link>.
               </p>
             ) : (
               <div className="space-y-2">
@@ -700,10 +642,10 @@ export default function ProductDetailPage() {
                     key={c._id}
                     type="button"
                     onClick={() => handleSaveToCollection(c._id)}
-                    className="w-full text-left px-4 py-2.5 rounded-lg border border-slate-200 hover:border-amber-500 flex justify-between items-center text-sm"
+                    className="w-full text-left px-4 py-3 bg-[#f5f5f5] hover:bg-[#e5e5e5] flex justify-between items-center text-sm font-medium"
                   >
-                    <span className="font-medium">{c.name}</span>
-                    <span className="text-xs text-slate-500">{c.products?.length || 0} items</span>
+                    <span>{c.name}</span>
+                    <span className="text-xs text-[#707072]">{c.products?.length || 0}</span>
                   </button>
                 ))}
               </div>
