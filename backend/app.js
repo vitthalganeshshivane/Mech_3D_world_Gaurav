@@ -24,11 +24,17 @@ const seoRoutes = require('./routes/seoRoutes');
 
 function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
+
+  const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
 
   app.use(helmet());
   app.use(
     cors({
-      origin: process.env.CLIENT_URL || 'http://localhost:5173',
+      origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
       credentials: true,
     })
   );
